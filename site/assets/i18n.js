@@ -190,6 +190,7 @@
       "load.retry": "Try again",
       "load.browse": "Browse the lists on GitHub",
       "footer.updated": "Issues collected from the GitHub API on {date} UTC. The list refreshes every 12 hours.",
+      "footer.stale": "This data may be out of date.",
     },
     it: {
       "meta.title": "Open Source Radar: trova oggi un problema open source a cui contribuire",
@@ -358,6 +359,7 @@
       "load.retry": "Riprova",
       "load.browse": "Sfoglia gli elenchi su GitHub",
       "footer.updated": "Problemi raccolti dall'API di GitHub il {date} UTC. L'elenco si aggiorna ogni 12 ore.",
+      "footer.stale": "This data may be out of date.",
     },
     uk: {
       "meta.title": "Open Source Radar: знайдіть open source issue, з якого можна почати сьогодні",
@@ -526,6 +528,7 @@
       "load.retry": "Спробувати ще раз",
       "load.browse": "Переглянути списки на GitHub",
       "footer.updated": "Issue зібрано з GitHub API {date} UTC. Список оновлюється кожні 12 годин.",
+      "footer.stale": "This data may be out of date.",
     },
     vi: {
       "meta.title": "Open Source Radar: tìm vấn đề mã nguồn mở để bắt đầu ngay hôm nay",
@@ -694,6 +697,7 @@
       "load.retry": "Thử lại",
       "load.browse": "Xem danh sách trên GitHub",
       "footer.updated": "Các vấn đề được thu thập từ GitHub API vào {date} UTC. Danh sách được cập nhật mỗi 12 giờ.",
+      "footer.stale": "This data may be out of date.",
     },
     tr: {
       "meta.title": "Open Source Radar: bugün katkıda bulunabileceğiniz bir açık kaynak issue bulun",
@@ -862,6 +866,7 @@
       "load.retry": "Tekrar dene",
       "load.browse": "Listelere GitHub'da göz at",
       "footer.updated": "Issue'lar {date} UTC tarihinde GitHub API'sinden toplandı. Liste 12 saatte bir güncellenir.",
+      "footer.stale": "This data may be out of date.",
     },
     es: {
       "meta.title": "Open Source Radar: encuentra una contribución para comenzar hoy",
@@ -1050,6 +1055,7 @@
       "load.retry": "Reintentar",
       "load.browse": "Ver las listas en GitHub",
       "footer.updated": "Issues obtenidos de la API de GitHub el {date} UTC. La lista se actualiza cada 12 horas.",
+      "footer.stale": "This data may be out of date.",
     },
     hi: {
       "meta.title": "Open Source Radar: ऐसा ओपन सोर्स issue खोजें जिस पर आप आज ही काम शुरू कर सकते हैं",
@@ -1238,6 +1244,7 @@
       "load.retry": "फिर से कोशिश करें",
       "load.browse": "GitHub पर सूचियाँ देखें",
       "footer.updated": "Issues {date} UTC को GitHub API से एकत्र किए गए। सूची हर 12 घंटे में रिफ्रेश होती है।",
+      "footer.stale": "This data may be out of date.",
     },
     pt: {
       "meta.title": "Open Source Radar: encontre uma issue open source para começar hoje",
@@ -1426,6 +1433,7 @@
       "load.retry": "Tentar de novo",
       "load.browse": "Ver as listas no GitHub",
       "footer.updated": "Issues coletadas da API do GitHub em {date} UTC. A lista é atualizada a cada 12 horas.",
+      "footer.stale": "This data may be out of date.",
     },
     de: {
       "meta.title": "Open Source Radar: Finde heute ein Open-Source-Issue, mit dem du beginnen kannst",
@@ -1594,6 +1602,7 @@
       "load.retry": "Erneut versuchen",
       "load.browse": "Listen auf GitHub ansehen",
       "footer.updated": "Issues wurden am {date} UTC über die GitHub-API gesammelt. Die Liste wird alle 12 Stunden aktualisiert.",
+      "footer.stale": "This data may be out of date.",
     },
     fr: {
       "meta.title": "Open Source Radar : trouvez une issue open source à commencer dès aujourd'hui",
@@ -1762,6 +1771,7 @@
       "load.retry": "Réessayer",
       "load.browse": "Voir les listes sur GitHub",
       "footer.updated": "Issues collectées depuis l'API GitHub le {date} UTC. La liste est actualisée toutes les 12 heures.",
+      "footer.stale": "This data may be out of date.",
     },
     ja: {
       "meta.title": "Open Source Radar：今日から始められるオープンソースのIssueを探そう",
@@ -1930,6 +1940,7 @@
       "load.retry": "再試行",
       "load.browse": "GitHubで一覧を見る",
       "footer.updated": "Issueは{date} UTCにGitHub APIから収集されました。一覧は12時間ごとに更新されます。",
+      "footer.stale": "This data may be out of date.",
     },
     bn: {
       "meta.title": "Open Source Radar: একটি ওপেন সোর্স issue খুঁজুন যা আপনি আজই শুরু করতে পারেন",
@@ -2118,6 +2129,7 @@
       "load.retry": "আবার চেষ্টা করুন",
       "load.browse": "GitHub-এ তালিকাগুলি দেখুন",
       "footer.updated": "Issues {date} UTC-তে GitHub API থেকে সংগ্রহ করা হয়েছে। তালিকাটি প্রতি ১২ ঘণ্টায় হালনাগাদ হয়।",
+      "footer.stale": "This data may be out of date.",
     },
     ko: {
       "meta.title": "Open Source Radar: 오늘 바로 시작할 수 있는 오픈 소스 이슈 찾기",
@@ -2286,6 +2298,7 @@
       "load.retry": "다시 시도",
       "load.browse": "GitHub에서 목록 보기",
       "footer.updated": "이슈는 {date} UTC에 GitHub API에서 수집되었습니다. 목록은 12시간마다 새로 고쳐집니다.",
+      "footer.stale": "This data may be out of date.",
     },
     zh: {
       "meta.title": "Open Source Radar：寻找今天就能开始的开源 Issue",
@@ -2454,6 +2467,7 @@
       "load.retry": "重试",
       "load.browse": "在 GitHub 上浏览列表",
       "footer.updated": "Issue 于 {date} UTC 从 GitHub API 收集。列表每 12 小时刷新一次。",
+      "footer.stale": "This data may be out of date.",
     },
     id: {
       "meta.title": "Open Source Radar: temukan issue open source yang bisa kamu mulai hari ini",
@@ -2622,6 +2636,7 @@
       "load.retry": "Coba lagi",
       "load.browse": "Lihat daftar di GitHub",
       "footer.updated": "Issue dikumpulkan dari GitHub API pada {date} UTC. Daftar diperbarui setiap 12 jam.",
+      "footer.stale": "This data may be out of date.",
     },
 
     th: {
@@ -2791,6 +2806,7 @@
       "load.retry": "ลองอีกครั้ง",
       "load.browse": "ดูรายการบน GitHub",
       "footer.updated": "รวบรวม Issue จาก GitHub API เมื่อ {date} UTC รายการจะรีเฟรชทุก 12 ชั่วโมง",
+      "footer.stale": "This data may be out of date.",
     },
 
     pl: {
@@ -2960,6 +2976,7 @@
       "load.retry": "Spróbuj ponownie",
       "load.browse": "Przeglądaj listy na GitHub",
       "footer.updated": "Zgłoszenia pobrano z API GitHub dnia {date} o godzinie UTC. Lista odświeża się co 12 godzin.",
+      "footer.stale": "This data may be out of date.",
     },
   };
 

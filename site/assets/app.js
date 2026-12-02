@@ -139,6 +139,14 @@
     element.replaceChildren(text.slice(0, at), time, text.slice(at + DATE_MARK.length).replaceAll(DATE_MARK, dateText));
   }
 
+  // The refresh runs twice a day, so data older than 2 days means a run failed.
+  // A missing or broken generated_at gives no warning instead of a wrong one.
+  const STALE_AFTER_MS = 2 * 24 * 60 * 60 * 1000;
+  function isStale(isoDate, now = Date.now()) {
+    const at = Date.parse(isoDate);
+    return !Number.isNaN(at) && now - at > STALE_AFTER_MS;
+  }
+
   function pushedAgo(isoDate) {
     return daysAgo(isoDate).replace(t("time.updatedPrefix"), t("time.pushedPrefix"));
   }
@@ -696,10 +704,12 @@
       timeZone: "UTC",
     }));
 
-    // Add the stale-data note if generated_at is older than 2 days
-    const staleCutoff = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000);
-    if (when < staleCutoff) {
-      updated.textContent +=" This data may be out of date.";
+    // append keeps the <time> element that setUpdated built.
+    if (isStale(data.generated_at)) {
+      const note = document.createElement("strong");
+      note.className = "stale-note";
+      note.textContent = t("footer.stale");
+      updated.append(" ", note);
     }
 
     restoreFromUrl();

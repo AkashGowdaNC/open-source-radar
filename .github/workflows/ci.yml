@@ -85,6 +85,8 @@ jobs:
         run: node --test scripts/site_display_title.test.mjs
       - name: Footer collected-on date test
         run: node --test scripts/site_footer_time.test.mjs
+      - name: Stale data warning test
+        run: node --test scripts/site_stale_data.test.mjs
       - name: Claim command tests
         run: node --test scripts/claims_command.test.mjs
       - name: Render smoke test
