@@ -18,15 +18,38 @@ Found it useful? A star helps other newcomers find the radar.
 
 </div>
 
+[![The Open Source Radar website: a search box, filters for language, topic and level, and a list of open beginner issues with project rules like CLA or AI disclosure](docs/img/site.jpg)](https://tanbirramim.github.io/open-source-radar/)
+
+New here? Start with the [beginner hub](https://tanbirramim.github.io/open-source-radar/beginner/). Curious how many beginner issues actually stay free? See the [stats page](https://tanbirramim.github.io/open-source-radar/stats/).
+
 ## Right now on the radar
 
 <!-- RADAR:STATS:START -->
-**3,372** open issues · **1,281** labeled for beginners · **1,168** active projects · updated 2026-10-07 22:59 UTC
+**3,274** open issues · **1,200** labeled for beginners · **1,110** active projects · updated 2026-12-02 04:30 UTC
 
-**Languages:** [C++](issues/by-language/cpp.md) (352) · [Go](issues/by-language/go.md) (333) · [C#](issues/by-language/csharp.md) (313) · [Rust](issues/by-language/rust.md) (286) · [TypeScript](issues/by-language/typescript.md) (272) · [Java](issues/by-language/java.md) (258) · [Python](issues/by-language/python.md) (240) · [Kotlin](issues/by-language/kotlin.md) (163) · [PHP](issues/by-language/php.md) (158) · [C](issues/by-language/c.md) (153) · [JavaScript](issues/by-language/javascript.md) (151) · [Shell](issues/by-language/shell.md) (121) · [all languages](issues/README.md#by-language)
+**Languages:** [C++](issues/by-language/cpp.md) (325) · [Go](issues/by-language/go.md) (291) · [TypeScript](issues/by-language/typescript.md) (280) · [Rust](issues/by-language/rust.md) (260) · [Java](issues/by-language/java.md) (241) · [Python](issues/by-language/python.md) (233) · [C#](issues/by-language/csharp.md) (224) · [Kotlin](issues/by-language/kotlin.md) (193) · [C](issues/by-language/c.md) (170) · [JavaScript](issues/by-language/javascript.md) (159) · [PHP](issues/by-language/php.md) (134) · [Swift](issues/by-language/swift.md) (103) · [all languages](issues/README.md#by-language)
 
-**Topics:** [Mobile and desktop apps](issues/by-topic/mobile.md) (607) · [Cloud, DevOps and infrastructure](issues/by-topic/cloud-devops.md) (497) · [AI and machine learning](issues/by-topic/ai-ml.md) (398) · [Developer tools](issues/by-topic/devtools.md) (395) · [Data and databases](issues/by-topic/data.md) (307) · [Web development](issues/by-topic/web.md) (251) · [Security and privacy](issues/by-topic/security.md) (206) · [Systems and embedded](issues/by-topic/systems.md) (190) · [Games and graphics](issues/by-topic/games-graphics.md) (151) · [Documentation and education](issues/by-topic/docs-education.md) (80) · [Science and research](issues/by-topic/science.md) (62) · [Finance and Web3](issues/by-topic/finance-web3.md) (54) · [Robotics](issues/by-topic/robotics.md) (7)
+**Topics:** [Mobile and desktop apps](issues/by-topic/mobile.md) (582) · [Cloud, DevOps and infrastructure](issues/by-topic/cloud-devops.md) (448) · [AI and machine learning](issues/by-topic/ai-ml.md) (398) · [Developer tools](issues/by-topic/devtools.md) (364) · [Data and databases](issues/by-topic/data.md) (293) · [Security and privacy](issues/by-topic/security.md) (260) · [Web development](issues/by-topic/web.md) (258) · [Systems and embedded](issues/by-topic/systems.md) (196) · [Games and graphics](issues/by-topic/games-graphics.md) (175) · [Science and research](issues/by-topic/science.md) (80) · [Documentation and education](issues/by-topic/docs-education.md) (79) · [Finance and Web3](issues/by-topic/finance-web3.md) (43) · [Accessibility](issues/by-topic/accessibility.md) (10) · [Robotics](issues/by-topic/robotics.md) (9)
 <!-- RADAR:STATS:END -->
+
+## Using the website
+
+Visit the [Open Source Radar website](https://tanbirramim.github.io/open-source-radar/) to find open source issues that match your interests.
+
+- **Search:** Find issues by title, repository name, label, or repository description. Press `/` to focus the search and `Esc` to clear it.
+- **Language:** Show issues from repositories that use a selected programming language.
+- **Topic:** Filter issues by topic, such as web development, AI and machine learning, or mobile apps.
+- **Level:** Find issues with beginner or help-wanted labels.
+- **Project rules:** Filter projects based on detected AI restrictions, CLA or DCO requirements, and whether they have a contributing guide. Check each project's own policies before contributing.
+- **Sort:** Arrange results by recently updated issues, newest issues, most-starred projects, or fewest comments.
+- **Last activity:** Show issues updated within the past 7, 30, or 90 days.
+- **Signals:** Find issues with no comments, a maintainer reply, or no earlier closed pull request recorded.
+- **Only this project:** the button next to a project name shows just that project's issues, with a short card (stars, license, last push, contributing guide).
+- **Clear filters:** Reset your selected filters to start a new search.
+
+You can combine filters to narrow down the results and find issues that suit your interests and experience. The URL keeps your filters, so you can bookmark or share a search.
+
+Some ready-made searches (beginner labels): [Python](https://tanbirramim.github.io/open-source-radar/?language=Python&level=beginner), [JavaScript](https://tanbirramim.github.io/open-source-radar/?language=JavaScript&level=beginner), [TypeScript](https://tanbirramim.github.io/open-source-radar/?language=TypeScript&level=beginner), [Rust](https://tanbirramim.github.io/open-source-radar/?language=Rust&level=beginner), [Go](https://tanbirramim.github.io/open-source-radar/?language=Go&level=beginner), [Java](https://tanbirramim.github.io/open-source-radar/?language=Java&level=beginner), [C++](https://tanbirramim.github.io/open-source-radar/?language=C%2B%2B&level=beginner), [no comments yet, past 7 days](https://tanbirramim.github.io/open-source-radar/?level=beginner&signal=no-comments&activity=7).
 
 ## Why this exists
 
@@ -52,6 +75,7 @@ Open Source Radar fixes the first part with data and the second part with a guid
 | About to open your first pull request | [Chapter 5: your first pull request, step by step](guide/05-first-pull-request.md) |
 | Unsure about CLAs, DCO or AI rules | [Chapter 6: rules to check before you start](guide/06-rules-before-you-start.md) |
 | Waiting on a review | [Chapter 8: reviews, feedback and rejection](guide/08-reviews.md) |
+| Stuck on a quick question (claiming, no reply, CLA, DCO) | [Newcomer FAQ](guide/faq.md) |
 | Setting up a project in a new language | [Language quickstarts](languages/README.md) |
 
 ## The guide
@@ -65,14 +89,17 @@ Open Source Radar fixes the first part with data and the second part with a guid
 7. [Talking to maintainers](guide/07-communication.md)
 8. [Reviews, feedback and rejection](guide/08-reviews.md)
 9. [Keep going](guide/09-keep-going.md)
+10. [Reading a codebase](guide/10-reading-a-codebase.md)
 
-Plus a [glossary](guide/glossary.md) and [quickstarts for 14 languages](languages/README.md).
+Plus a [glossary](guide/glossary.md) and [quickstarts for 32 languages](languages/README.md).
+
+The guide is also translated: [Español](guide/es/README.md) and [Português](guide/pt-BR/README.md) (all chapters), [हिंदी](guide/hi/README.md) (most chapters), [বাংলা](guide/bn/README.md), [Italiano](guide/it/README.md), [Tiếng Việt](guide/vi/README.md), [Polski](guide/pl/README.md), [العربية](guide/ar/README.md) and [Srpski](guide/sr/README.md) (in progress).
 
 ## How issues are selected
 
 The [data pipeline](scripts/radar.py) is a single Python script with no dependencies. On each run it:
 
-1. **Discovers projects** through GitHub search: public, non-archived, non-fork repositories in 30 languages with at least 500 stars, commits in the last 60 days, and at least one open issue labeled `good first issue` or `help wanted`.
+1. **Discovers projects** through GitHub search: public, non-archived, non-fork repositories in 33 languages with at least 500 stars, commits in the last 60 days, and at least one open issue labeled `good first issue` or `help wanted`.
 2. **Collects issues** carrying common newcomer labels (`good first issue`, `help wanted`, `beginner`, `easy`, `E-easy`, `up-for-grabs` and variants) through the GraphQL API.
 3. **Drops issues that are not available:** assigned, locked, linked to an open or merged pull request, or not updated in 180 days.
 4. **Scans contribution files** (`CONTRIBUTING.md`, `AI_POLICY.md`, `AGENTS.md`, pull request templates) for AI policies, CLA and DCO requirements, weekly.
@@ -124,14 +151,140 @@ Thank you to everyone who has made the radar better:
 - [@PandaHUN777](https://github.com/PandaHUN777): Atom self links in the RSS feeds ([#30](https://github.com/TanbirRamim/open-source-radar/pull/30))
 - [@nightcityblade](https://github.com/nightcityblade): an end-to-end smoke test for the render pipeline ([#34](https://github.com/TanbirRamim/open-source-radar/pull/34))
 - [@Shivani2965](https://github.com/Shivani2965): a styled RSS feed index page ([#36](https://github.com/TanbirRamim/open-source-radar/pull/36))
-- [@AkashGowdaNC](https://github.com/AkashGowdaNC): issue counts on the feed index, with empty feeds hidden, and RSS feeds per topic ([#42](https://github.com/TanbirRamim/open-source-radar/pull/42), [#52](https://github.com/TanbirRamim/open-source-radar/pull/52))
+- [@AkashGowdaNC](https://github.com/AkashGowdaNC): issue counts on the feed index, with empty feeds hidden, RSS feeds per topic, and the OCaml quickstart ([#42](https://github.com/TanbirRamim/open-source-radar/pull/42), [#52](https://github.com/TanbirRamim/open-source-radar/pull/52), [#65](https://github.com/TanbirRamim/open-source-radar/pull/65))
 - [@JiyaSinghal0604](https://github.com/JiyaSinghal0604): the Hindi and Spanish translations of the guide ([#44](https://github.com/TanbirRamim/open-source-radar/pull/44), [#46](https://github.com/TanbirRamim/open-source-radar/pull/46))
 - [@nayan45633](https://github.com/nayan45633): `lastBuildDate` in the language feeds ([#50](https://github.com/TanbirRamim/open-source-radar/pull/50))
 - [@Harshil-1603](https://github.com/Harshil-1603): feed item descriptions and categories, and the per-language RSS link on the website ([#48](https://github.com/TanbirRamim/open-source-radar/pull/48), [#49](https://github.com/TanbirRamim/open-source-radar/pull/49))
 - [@vamsikrishnaavasarala88-png](https://github.com/vamsikrishnaavasarala88-png): the Elixir quickstart ([#51](https://github.com/TanbirRamim/open-source-radar/pull/51))
 - [@faresrafat3](https://github.com/faresrafat3): RSS autodiscovery links on the feed page ([#60](https://github.com/TanbirRamim/open-source-radar/pull/60))
+- [@Anchal-jpg](https://github.com/Anchal-jpg): the Lua quickstart ([#66](https://github.com/TanbirRamim/open-source-radar/pull/66))
+- [@raveniqe](https://github.com/raveniqe): the topic RSS link on the website ([#67](https://github.com/TanbirRamim/open-source-radar/pull/67))
+- [@tilakraj-hub](https://github.com/tilakraj-hub): the Shell quickstart ([#64](https://github.com/TanbirRamim/open-source-radar/pull/64))
+- [@Poojabala30](https://github.com/Poojabala30): the Erlang quickstart ([#70](https://github.com/TanbirRamim/open-source-radar/pull/70))
+- [@saniya-malik](https://github.com/saniya-malik): the R quickstart ([#72](https://github.com/TanbirRamim/open-source-radar/pull/72))
+- [@VatsalRaina01](https://github.com/VatsalRaina01): the Hindi translation of chapter 7 ([#86](https://github.com/TanbirRamim/open-source-radar/pull/86))
+- [@avent18](https://github.com/avent18): the last activity filter on the website ([#88](https://github.com/TanbirRamim/open-source-radar/pull/88))
+- [@Adarsh2345](https://github.com/Adarsh2345): RSS feed docs and a Python example for the data ([#90](https://github.com/TanbirRamim/open-source-radar/pull/90))
+- [@yunaremaia](https://github.com/yunaremaia): tests for the discovery queries and chunking ([#92](https://github.com/TanbirRamim/open-source-radar/pull/92))
+- [@Pratham2511](https://github.com/Pratham2511): tests for linked PR state parsing ([#94](https://github.com/TanbirRamim/open-source-radar/pull/94))
+- [@anmol-96](https://github.com/anmol-96): tests for notes_for and issue_table, which found a link-breaking truncation bug ([#96](https://github.com/TanbirRamim/open-source-radar/pull/96))
+- [@sh-i-z](https://github.com/sh-i-z): the accessibility topic ([#99](https://github.com/TanbirRamim/open-source-radar/pull/99)) and tests for the README stats block ([#102](https://github.com/TanbirRamim/open-source-radar/pull/102))
+- [@PUSHPAK-JAISWAL](https://github.com/PUSHPAK-JAISWAL): tests for the JSON helpers ([#106](https://github.com/TanbirRamim/open-source-radar/pull/106))
+- [@contputer0x0](https://github.com/contputer0x0): contributing guide links and filter on the website ([#109](https://github.com/TanbirRamim/open-source-radar/pull/109))
+- [@MohdZaid001](https://github.com/MohdZaid001): escaped brackets in issue titles and M/B star counts ([#114](https://github.com/TanbirRamim/open-source-radar/pull/114))
+- [@shivangmathur2008-stack](https://github.com/shivangmathur2008-stack): contributing guide links in the issue tables ([#115](https://github.com/TanbirRamim/open-source-radar/pull/115))
+- [@08abhinav](https://github.com/08abhinav): Hindi translation of chapter 8 ([#122](https://github.com/TanbirRamim/open-source-radar/pull/122))
+- [@qiaobochi040726-source](https://github.com/qiaobochi040726-source): tests for the date and GraphQL string helpers ([#123](https://github.com/TanbirRamim/open-source-radar/pull/123))
+- [@TejasDharmale](https://github.com/TejasDharmale): tests for markdown escaping ([#128](https://github.com/TanbirRamim/open-source-radar/pull/128))
+- [@asxxb](https://github.com/asxxb): Zig quickstart ([#127](https://github.com/TanbirRamim/open-source-radar/pull/127))
+- [@feyzasagman](https://github.com/feyzasagman): better claim detection ([#126](https://github.com/TanbirRamim/open-source-radar/pull/126))
+- [@minutechreview](https://github.com/minutechreview): sanity test for config.toml topics ([#112](https://github.com/TanbirRamim/open-source-radar/pull/112))
+- [@SKSavale](https://github.com/SKSavale): guide chapter navigation test ([#149](https://github.com/TanbirRamim/open-source-radar/pull/149))
+- [@vivan070707-ctrl](https://github.com/vivan070707-ctrl): Hindi translation of chapter 10 ([#151](https://github.com/TanbirRamim/open-source-radar/pull/151))
+- [@O1sumitkumar](https://github.com/O1sumitkumar): shrink guard threshold test ([#155](https://github.com/TanbirRamim/open-source-radar/pull/155))
+- [@Jeevan-git-06](https://github.com/Jeevan-git-06): Escape clears the website search ([#158](https://github.com/TanbirRamim/open-source-radar/pull/158))
+- [@aryansinha1908](https://github.com/aryansinha1908): copy button for the GitHub search ([#162](https://github.com/TanbirRamim/open-source-radar/pull/162))
+- [@akash-yadav03](https://github.com/akash-yadav03): filtered count in the tab title ([#165](https://github.com/TanbirRamim/open-source-radar/pull/165))
+- [@ducanhnguyen223](https://github.com/ducanhnguyen223): Vue quickstart ([#169](https://github.com/TanbirRamim/open-source-radar/pull/169)), Jupyter and HTML/CSS quickstarts ([#367](https://github.com/TanbirRamim/open-source-radar/pull/367))
+- [@Aaqibhafeezkhan](https://github.com/Aaqibhafeezkhan): PowerShell quickstart ([#412](https://github.com/TanbirRamim/open-source-radar/pull/412))
+- [@ch-yousufali](https://github.com/ch-yousufali): Bengali glossary ([#420](https://github.com/TanbirRamim/open-source-radar/pull/420))
+- [@vidhiramteke2-stack](https://github.com/vidhiramteke2-stack): Polish guide, chapter 1 ([#424](https://github.com/TanbirRamim/open-source-radar/pull/424))
+- [@HarshRajSinghania](https://github.com/HarshRajSinghania): disabled Clear filters when idle ([#170](https://github.com/TanbirRamim/open-source-radar/pull/170))
+- [@TejasDharmale](https://github.com/TejasDharmale): fewer false beginner labels ([#134](https://github.com/TanbirRamim/open-source-radar/pull/134))
+- [@Adarsh2345](https://github.com/Adarsh2345): Windows CI ([#174](https://github.com/TanbirRamim/open-source-radar/pull/174))
+- [@AOF-Systems](https://github.com/AOF-Systems): RSS feed test for odd titles ([#179](https://github.com/TanbirRamim/open-source-radar/pull/179))
+- [@ElectLive](https://github.com/ElectLive): case-insensitive --languages ([#176](https://github.com/TanbirRamim/open-source-radar/pull/176))
+- [@Pratham2511](https://github.com/Pratham2511): pinned ruff in CI ([#184](https://github.com/TanbirRamim/open-source-radar/pull/184))
+- [@akash-yadav03](https://github.com/akash-yadav03): render missing-data test ([#183](https://github.com/TanbirRamim/open-source-radar/pull/183))
+- [@abhinavrastogi2627](https://github.com/abhinavrastogi2627): tests for the /claim matcher ([#189](https://github.com/TanbirRamim/open-source-radar/pull/189))
+- [@Golden007-prog](https://github.com/Golden007-prog): keep the list in view after filtering ([#190](https://github.com/TanbirRamim/open-source-radar/pull/190))
+- [@githarshil](https://github.com/githarshil): Spanish translation of chapter 8 ([#194](https://github.com/TanbirRamim/open-source-radar/pull/194))
+- [@cc0006-coder](https://github.com/cc0006-coder): shared /claim matcher ([#195](https://github.com/TanbirRamim/open-source-radar/pull/195))
+- [@Aoi-Todoo](https://github.com/Aoi-Todoo): tests for the stale-claim rule ([#199](https://github.com/TanbirRamim/open-source-radar/pull/199))
+- [@cc0006-coder](https://github.com/cc0006-coder): Clojure quickstart ([#200](https://github.com/TanbirRamim/open-source-radar/pull/200))
+- [@diyawaja](https://github.com/diyawaja): Spanish translation of chapter 7 ([#202](https://github.com/TanbirRamim/open-source-radar/pull/202))
+- [@lava-m312](https://github.com/lava-m312): Spanish translation of chapter 10 ([#206](https://github.com/TanbirRamim/open-source-radar/pull/206))
+- [@agrawal-shivansh](https://github.com/agrawal-shivansh): Spanish translation of chapter 9 ([#209](https://github.com/TanbirRamim/open-source-radar/pull/209))
+- [@agrawal-shivansh](https://github.com/agrawal-shivansh): Hindi translation of chapter 1 ([#224](https://github.com/TanbirRamim/open-source-radar/pull/224))
+- [@davekushagra](https://github.com/davekushagra): "Using the website" section ([#225](https://github.com/TanbirRamim/open-source-radar/pull/225))
+- [@eddyflores100-lang](https://github.com/eddyflores100-lang): Spanish translation of chapter 2 ([#227](https://github.com/TanbirRamim/open-source-radar/pull/227))
+- [@dbdefault](https://github.com/dbdefault): clear error for unknown `--languages` ([#229](https://github.com/TanbirRamim/open-source-radar/pull/229)), the Spanish and Brazilian Portuguese FAQ ([#468](https://github.com/TanbirRamim/open-source-radar/pull/468)), Italian chapter 6 ([#469](https://github.com/TanbirRamim/open-source-radar/pull/469)) and Polish chapter 2 ([#470](https://github.com/TanbirRamim/open-source-radar/pull/470))
+- [@dok4everak47](https://github.com/dok4everak47): tests for `page_header` and `recently_claimed` ([#230](https://github.com/TanbirRamim/open-source-radar/pull/230), [#231](https://github.com/TanbirRamim/open-source-radar/pull/231))
+- [@vishwatejay](https://github.com/vishwatejay): "opened X ago" on issue cards ([#232](https://github.com/TanbirRamim/open-source-radar/pull/232))
+- [@Meenakshi-S06](https://github.com/Meenakshi-S06): Spanish translation of chapter 1 ([#234](https://github.com/TanbirRamim/open-source-radar/pull/234))
+- [@MonishRaj-12](https://github.com/MonishRaj-12): Spanish translation of chapter 3 ([#235](https://github.com/TanbirRamim/open-source-radar/pull/235))
+- [@Sohamsonawane31](https://github.com/Sohamsonawane31): test for topic RSS feed URLs ([#239](https://github.com/TanbirRamim/open-source-radar/pull/239))
+- [@kw-1129](https://github.com/kw-1129): Hindi translation of chapter 3 ([#241](https://github.com/TanbirRamim/open-source-radar/pull/241))
+- [@rahul05ranjan](https://github.com/rahul05ranjan): Hindi chapter 9 and the Spanish glossary ([#244](https://github.com/TanbirRamim/open-source-radar/pull/244), [#245](https://github.com/TanbirRamim/open-source-radar/pull/245))
+- [@gopikrishnamahalingam](https://github.com/gopikrishnamahalingam): project license on issue cards ([#259](https://github.com/TanbirRamim/open-source-radar/pull/259)), browser language preference ([#305](https://github.com/TanbirRamim/open-source-radar/pull/305))
+- [@shantan1213](https://github.com/shantan1213): tests for repository discovery ([#261](https://github.com/TanbirRamim/open-source-radar/pull/261))
+- [@MarioACo](https://github.com/MarioACo): Spanish website and license search ([#265](https://github.com/TanbirRamim/open-source-radar/pull/265), [#266](https://github.com/TanbirRamim/open-source-radar/pull/266))
+- [@maayaankk](https://github.com/maayaankk): Hindi website ([#271](https://github.com/TanbirRamim/open-source-radar/pull/271))
+- [@ggfdrthbf176](https://github.com/ggfdrthbf176): quickstart structure test ([#278](https://github.com/TanbirRamim/open-source-radar/pull/278))
+- [@ardianwn](https://github.com/ardianwn): locale menu test ([#288](https://github.com/TanbirRamim/open-source-radar/pull/288))
+- [@Aaqibhafeezkhan](https://github.com/Aaqibhafeezkhan): German website ([#283](https://github.com/TanbirRamim/open-source-radar/pull/283))
+- [@anessha-5D](https://github.com/anessha-5D): Scala quickstart ([#306](https://github.com/TanbirRamim/open-source-radar/pull/306))
+- [@divejikan-yuvarajah](https://github.com/divejikan-yuvarajah): locale picker border fix ([#316](https://github.com/TanbirRamim/open-source-radar/pull/316)), truncate before escaping in the projects page ([#347](https://github.com/TanbirRamim/open-source-radar/pull/347))
+- [@Dev-GA-Arjun](https://github.com/Dev-GA-Arjun): Japanese website ([#322](https://github.com/TanbirRamim/open-source-radar/pull/322))
+- [@jdabid](https://github.com/jdabid): Spanish guide link fix ([#327](https://github.com/TanbirRamim/open-source-radar/pull/327))
+- [@OR3-D3V](https://github.com/OR3-D3V): Simplified Chinese website ([#328](https://github.com/TanbirRamim/open-source-radar/pull/328))
+- [@OKAN-SOFTWARE](https://github.com/OKAN-SOFTWARE): Turkish website ([#333](https://github.com/TanbirRamim/open-source-radar/pull/333)), no legend on empty language pages ([#393](https://github.com/TanbirRamim/open-source-radar/pull/393)), Perl and Solidity quickstarts ([#398](https://github.com/TanbirRamim/open-source-radar/pull/398))
+- [@HerbertNtim](https://github.com/HerbertNtim): copy confirmation announced once for screen readers ([#404](https://github.com/TanbirRamim/open-source-radar/pull/404)), Italian website ([#406](https://github.com/TanbirRamim/open-source-radar/pull/406)), Italian guide ([#417](https://github.com/TanbirRamim/open-source-radar/pull/417), [#426](https://github.com/TanbirRamim/open-source-radar/pull/426), [#429](https://github.com/TanbirRamim/open-source-radar/pull/429), [#458](https://github.com/TanbirRamim/open-source-radar/pull/458), [#476](https://github.com/TanbirRamim/open-source-radar/pull/476))
+- [@shizwan](https://github.com/shizwan): stale policy timestamps and batch fallback tests ([#402](https://github.com/TanbirRamim/open-source-radar/pull/402), [#403](https://github.com/TanbirRamim/open-source-radar/pull/403))
+- [@ducanhnguyen223](https://github.com/ducanhnguyen223): Vietnamese guide, chapters 1 to 3 ([#407](https://github.com/TanbirRamim/open-source-radar/pull/407), [#422](https://github.com/TanbirRamim/open-source-radar/pull/422), [#475](https://github.com/TanbirRamim/open-source-radar/pull/475))
+- [@dawidthecactus](https://github.com/dawidthecactus): quickstart links next to the language feeds ([#400](https://github.com/TanbirRamim/open-source-radar/pull/400))
+- [@potplant15](https://github.com/potplant15): lang attributes on the language menu ([#337](https://github.com/TanbirRamim/open-source-radar/pull/337)), external PR activity data ([#346](https://github.com/TanbirRamim/open-source-radar/pull/346))
+- [@anweshabehera-arch](https://github.com/anweshabehera-arch): Hindi glossary ([#344](https://github.com/TanbirRamim/open-source-radar/pull/344))
+- [@yash-sharmaji](https://github.com/yash-sharmaji): Portuguese glossary ([#351](https://github.com/TanbirRamim/open-source-radar/pull/351))
+- [@kd5050612-debug](https://github.com/kd5050612-debug): Thai website ([#354](https://github.com/TanbirRamim/open-source-radar/pull/354))
+- [@B2408942](https://github.com/B2408942): Indonesian website ([#342](https://github.com/TanbirRamim/open-source-radar/pull/342))
+- [@Pallav-Biyala](https://github.com/Pallav-Biyala): Polish website ([#359](https://github.com/TanbirRamim/open-source-radar/pull/359))
+- [@Brownteen18](https://github.com/Brownteen18): Bengali guide chapter 3 ([#363](https://github.com/TanbirRamim/open-source-radar/pull/363))
+- [@Valeriia458](https://github.com/Valeriia458): Ukrainian website ([#361](https://github.com/TanbirRamim/open-source-radar/pull/361))
+- [@prajnak1](https://github.com/prajnak1): Bengali guide chapter 2 ([#366](https://github.com/TanbirRamim/open-source-radar/pull/366))
+- [@BeyondITL-Mossaddique](https://github.com/BeyondITL-Mossaddique): Bengali guide chapter 4 ([#371](https://github.com/TanbirRamim/open-source-radar/pull/371))
+- [@Avenash005](https://github.com/Avenash005): Vietnamese website ([#373](https://github.com/TanbirRamim/open-source-radar/pull/373))
+- [@aditya-shekhar-git](https://github.com/aditya-shekhar-git): Bengali guide chapter 6 ([#461](https://github.com/TanbirRamim/open-source-radar/pull/461))
+- [@subodhin](https://github.com/subodhin): stats archive month tests ([#477](https://github.com/TanbirRamim/open-source-radar/pull/477))
+- [@lucka605](https://github.com/lucka605): Arabic guide, chapter 1 ([#479](https://github.com/TanbirRamim/open-source-radar/pull/479))
+- [@v3ravani](https://github.com/v3ravani): passive assignment requests detected as claims ([#480](https://github.com/TanbirRamim/open-source-radar/pull/480))
+- [@TrivCodez](https://github.com/TrivCodez): Polish guide, chapter 3 ([#481](https://github.com/TanbirRamim/open-source-radar/pull/481))
+- [@ruthraguru248](https://github.com/ruthraguru248): Bengali guide, chapter 7 ([#482](https://github.com/TanbirRamim/open-source-radar/pull/482))
+- [@mxrfp](https://github.com/mxrfp): Italian guide, chapter 8 ([#487](https://github.com/TanbirRamim/open-source-radar/pull/487))
+- [@NeilPant](https://github.com/NeilPant): claims after Markdown quotes ([#492](https://github.com/TanbirRamim/open-source-radar/pull/492))
+- [@isyanpcr](https://github.com/isyanpcr): more robotics and AI keywords, label variants and config tests ([#494](https://github.com/TanbirRamim/open-source-radar/pull/494))
+- [@saamcyrilpmi-cloud](https://github.com/saamcyrilpmi-cloud): the Vietnamese chapter 4 ([#498](https://github.com/TanbirRamim/open-source-radar/pull/498))
+- [@Niyam-Paneru](https://github.com/Niyam-Paneru): tests for GitHub API retries and rate limits ([#511](https://github.com/TanbirRamim/open-source-radar/pull/511))
+- [@nl-code-max](https://github.com/nl-code-max): month label tests at the year boundary ([#513](https://github.com/TanbirRamim/open-source-radar/pull/513))
+- [@aahanaahir22](https://github.com/aahanaahir22): the beginner hub in GSoC-only sitemaps ([#514](https://github.com/TanbirRamim/open-source-radar/pull/514)) and a test for the 30-day stats cutoff ([#512](https://github.com/TanbirRamim/open-source-radar/pull/512)), skipping bad stats archive entries ([#529](https://github.com/TanbirRamim/open-source-radar/pull/529)), distinct language anchors on the projects page ([#530](https://github.com/TanbirRamim/open-source-radar/pull/530)) newest-issue picks in the weekly digest ([#531](https://github.com/TanbirRamim/open-source-radar/pull/531)), FAQ translation tasks in the autopilot ([#553](https://github.com/TanbirRamim/open-source-radar/pull/553)) and Arabic and Serbian in the autopilot ([#554](https://github.com/TanbirRamim/open-source-radar/pull/554))
+- [@Matuto-7](https://github.com/Matuto-7): rejecting invalid month values ([#517](https://github.com/TanbirRamim/open-source-radar/pull/517)) and a test for the storage fallback in the language picker ([#569](https://github.com/TanbirRamim/open-source-radar/pull/569))
+- [@nikolailic-dev](https://github.com/nikolailic-dev): started the Serbian translation of the guide with chapter 1 ([#509](https://github.com/TanbirRamim/open-source-radar/pull/509))
+- [@himanshu180105](https://github.com/himanshu180105): Polish translation of chapter 4 ([#515](https://github.com/TanbirRamim/open-source-radar/pull/515))
+- [@ChandreshwarNathTripathi](https://github.com/ChandreshwarNathTripathi): Bengali translation of chapter 10 ([#516](https://github.com/TanbirRamim/open-source-radar/pull/516))
+- [@NawJar](https://github.com/NawJar): Arabic translation of chapter 3 ([#518](https://github.com/TanbirRamim/open-source-radar/pull/518))
+- [@snehify](https://github.com/snehify): a sun icon for light mode on the theme toggle ([#448](https://github.com/TanbirRamim/open-source-radar/pull/448))
+- [@sulimanxo0](https://github.com/sulimanxo0): the Arabic translation of chapter 4 ([#526](https://github.com/TanbirRamim/open-source-radar/pull/526))
+- [@henrivalle](https://github.com/henrivalle): escaped backslashes in digest links and tests for the digest title length ([#541](https://github.com/TanbirRamim/open-source-radar/pull/541), [#540](https://github.com/TanbirRamim/open-source-radar/pull/540))
+- [@Phantom6Paradise7](https://github.com/Phantom6Paradise7): next-link and guide README steps in autopilot issues ([#543](https://github.com/TanbirRamim/open-source-radar/pull/543))
+- [@Shivam-Jha007](https://github.com/Shivam-Jha007): the Bengali translation of guide chapter 9 ([#571](https://github.com/TanbirRamim/open-source-radar/pull/571))
+- [@bhargavi17507](https://github.com/bhargavi17507): `robots.txt` that points crawlers to the sitemap ([#612](https://github.com/TanbirRamim/open-source-radar/pull/612))
+- [@jonpaz7](https://github.com/jonpaz7): theme-color tags on the first PR page ([#619](https://github.com/TanbirRamim/open-source-radar/pull/619))
+- [@TanmayGaidhani](https://github.com/TanmayGaidhani): Hindi translation of the newcomer FAQ and the Arabic translation of guide chapter 5 ([#626](https://github.com/TanbirRamim/open-source-radar/pull/626), [#687](https://github.com/TanbirRamim/open-source-radar/pull/687))
+- [@20vaidehiv-lgtm](https://github.com/20vaidehiv-lgtm): # anchor links on the beginner hub headings ([#629](https://github.com/TanbirRamim/open-source-radar/pull/629))
+- [@abedinm](https://github.com/abedinm): `<time>` stamps on the feed index and beginner pages, and tests for `is_bot_comment`, `_short_title` and `_comment_words`, and the stamp on stats snapshots, plus cleaner issue titles on the pages and the live site, an org line on the GSoC page, tests for its links, the empty beginner page, :+1: style titles, a test for monthly stats snapshots and a `<time>` for the collected-on date on the live site, and the Bengali chapters 1, 5 and 8 and newcomer FAQ, which finished the Bengali guide ([#634](https://github.com/TanbirRamim/open-source-radar/pull/634), [#635](https://github.com/TanbirRamim/open-source-radar/pull/635), [#636](https://github.com/TanbirRamim/open-source-radar/pull/636), [#637](https://github.com/TanbirRamim/open-source-radar/pull/637), [#641](https://github.com/TanbirRamim/open-source-radar/pull/641), [#642](https://github.com/TanbirRamim/open-source-radar/pull/642), [#670](https://github.com/TanbirRamim/open-source-radar/pull/670), [#671](https://github.com/TanbirRamim/open-source-radar/pull/671), [#689](https://github.com/TanbirRamim/open-source-radar/pull/689), [#690](https://github.com/TanbirRamim/open-source-radar/pull/690), [#699](https://github.com/TanbirRamim/open-source-radar/pull/699), [#700](https://github.com/TanbirRamim/open-source-radar/pull/700), [#704](https://github.com/TanbirRamim/open-source-radar/pull/704), [#705](https://github.com/TanbirRamim/open-source-radar/pull/705), [#707](https://github.com/TanbirRamim/open-source-radar/pull/707), [#708](https://github.com/TanbirRamim/open-source-radar/pull/708))
+- [@shiwng](https://github.com/shiwng): tests for `section_heading`, `_xml_text`, `_quickstart_file` and `_renderable_month` ([#646](https://github.com/TanbirRamim/open-source-radar/pull/646), [#647](https://github.com/TanbirRamim/open-source-radar/pull/647), [#653](https://github.com/TanbirRamim/open-source-radar/pull/653), [#654](https://github.com/TanbirRamim/open-source-radar/pull/654))
+- [@og-orca](https://github.com/og-orca): a cleaner GSoC page heading, no misleading live-site links on it, and a consistent feeds page title ([#660](https://github.com/TanbirRamim/open-source-radar/pull/660), [#661](https://github.com/TanbirRamim/open-source-radar/pull/661), [#665](https://github.com/TanbirRamim/open-source-radar/pull/665))
+- [@2389400626lh-ops](https://github.com/2389400626lh-ops): a consistent separator in filtered page titles ([#672](https://github.com/TanbirRamim/open-source-radar/pull/672))
+- [@techkayacodes](https://github.com/techkayacodes): emoji-free titles in the RSS feeds and linked org names on the GSoC page ([#677](https://github.com/TanbirRamim/open-source-radar/pull/677), [#678](https://github.com/TanbirRamim/open-source-radar/pull/678))
+- [@md1qamar](https://github.com/md1qamar): emoji-free titles in the markdown issue tables and a JSON-LD test for the beginner pages ([#682](https://github.com/TanbirRamim/open-source-radar/pull/682), [#683](https://github.com/TanbirRamim/open-source-radar/pull/683))
 
 Your name goes here with your first merged pull request. And if the radar helped you, please give it a star: it's the simplest way to help other newcomers find it.
+
+## For maintainers
+
+Listed here? Show newcomers where your beginner issues are with the [on the radar badge](docs/badge.md):
+
+[![On Open Source Radar](https://img.shields.io/badge/on-Open%20Source%20Radar-2ea44f)](docs/badge.md)
 
 ## Please, be a good citizen
 
@@ -146,4 +299,4 @@ If you found your first issue here, starring the repository helps other newcomer
 
 ## License
 
-[MIT](LICENSE). Issue titles, descriptions and project metadata belong to their respective projects and are shown with links back to GitHub.
+Made by [Tanbir Hossain Ramim](https://tanbirramim.com/voluntary/open-source-radar). [MIT](LICENSE). Issue titles, descriptions and project metadata belong to their respective projects and are shown with links back to GitHub.

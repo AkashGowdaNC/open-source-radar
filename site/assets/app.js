@@ -2,28 +2,68 @@
 (() => {
   "use strict";
 
+  const { locale, t } = window.RadarI18n;
+  // Glossary in the visitor's language when the guide has one, else English.
+  const GLOSSARY_FOLDERS = { bn: "bn", es: "es", hi: "hi", pt: "pt-BR" };
+  const GLOSSARY_URL = "https://github.com/TanbirRamim/open-source-radar/blob/main/guide/" +
+    (GLOSSARY_FOLDERS[locale] ? `${GLOSSARY_FOLDERS[locale]}/` : "") + "glossary.md";
+  const { signals: pickSignals, bestBets, demoteStalled, mergesFast } = window.RadarPick;
   const PAGE_SIZE = 50;
+  const CONTRIBUTING_PATHS = new Set([
+    "CONTRIBUTING.md",
+    ".github/CONTRIBUTING.md",
+    "docs/CONTRIBUTING.md",
+    "CONTRIBUTING.rst",
+  ]);
   const BEGINNER_LABEL = 'label:"good first issue"';
+  const MAX_LABELS = 5;
+  // The level pill already says these, so the label list skips them.
+  const LEVEL_LABELS = new Set(["good first issue", "help wanted"]);
   const form = document.getElementById("filters");
+  const originalTitle = document.title;
+  // Leading GitHub shortcodes such as ":memo: " are dropped, as _display_title in
+  // scripts/radar.py drops them on the static pages. A title that is only a shortcode is kept.
+  const LEADING_SHORTCODES = /^(?::[a-z0-9_+-]+:\s+)+/;
+  function displayTitle(title) {
+    const collapsed = title.split(/\s+/).filter(Boolean).join(" ");
+    return collapsed.replace(LEADING_SHORTCODES, "") || collapsed;
+  }
   const list = document.getElementById("issue-list");
   const template = document.getElementById("issue-template");
   const summary = document.getElementById("summary");
   const empty = document.getElementById("empty");
+  const emptyHintsWrap = document.getElementById("empty-hints");
+  const emptyHints = document.getElementById("empty-hints-list");
+  const FILTER_KEYS = ["q", "language", "topic", "level", "activity", "rules", "signal", "repo"];
   const more = document.getElementById("more");
   const moreButton = document.getElementById("more-button");
   const queryText = document.getElementById("query-text");
   const queryLink = document.getElementById("query-link");
+  const queryCopy = document.getElementById("query-copy");
+  const queryCopyStatus = document.getElementById("copy-status");
+  const shareView = document.getElementById("share-view");
+  const shareLink = document.getElementById("share-link");
+  const shareStatus = document.getElementById("share-status");
   const updated = document.getElementById("updated");
   const languageFeed = document.getElementById("language-feed");
   const languageFeedLink = document.getElementById("language-feed-link");
+  const languageQuickstart = document.getElementById("language-quickstart");
+  const languageQuickstartLink = document.getElementById("language-quickstart-link");
+  const languageQuickstartSeparator = document.getElementById("language-quickstart-separator");
+  const topicFeed = document.getElementById("topic-feed");
+  const topicFeedLink = document.getElementById("topic-feed-link");
+  const repoCard = document.getElementById("repo-card");
+  const startForm = document.getElementById("start-form");
+  const startList = document.getElementById("start-list");
+  const startEmpty = document.getElementById("start-empty");
 
   let data = null;
   let filtered = [];
   let shown = 0;
   let previousQueryTerms = new Set();
 
-  const numberFormat = new Intl.NumberFormat("en");
-  const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+  const numberFormat = new Intl.NumberFormat(locale);
+  const compact = new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 });
 
   // ---- Theme -------------------------------------------------------------------------------
 
@@ -36,14 +76,71 @@
     try { localStorage.setItem("radar-theme", next); } catch (e) { /* storage unavailable */ }
   });
 
+  // ---- Star count in the header (best effort: hidden when the API is unavailable) ------------
+
+  fetch("https://api.github.com/repos/TanbirRamim/open-source-radar")
+    .then((response) => (response.ok ? response.json() : null))
+    .then((repo) => {
+      if (!repo || typeof repo.stargazers_count !== "number") return;
+      const stars = document.getElementById("repo-stars");
+      stars.textContent = compact.format(repo.stargazers_count);
+    })
+    .catch(() => {});
+
+  // ---- Seasonal banner: 24 Pull Requests (December 1-24), shown from November 24 ------------
+
+  const now = new Date();
+  const month = now.getMonth();
+  const day = now.getDate();
+  if ((month === 10 && day >= 24) || (month === 11 && day <= 24)) {
+    document.getElementById("season-banner").hidden = false;
+  }
+
   // ---- Helpers -----------------------------------------------------------------------------
 
   function daysAgo(isoDate) {
     const days = Math.floor((Date.now() - new Date(isoDate + "T00:00:00Z").getTime()) / 86400000);
-    if (days <= 0) return "updated today";
-    if (days === 1) return "updated yesterday";
-    if (days < 60) return `updated ${days} days ago`;
-    return `updated ${Math.round(days / 30)} months ago`;
+    if (days <= 0) return t("time.today");
+    if (days === 1) return t("time.yesterday");
+    if (days < 60) return t("time.days", { count: numberFormat.format(days), n: days });
+    if (days >= 365) {
+      const years = Math.floor(days / 365);
+      return t(years === 1 ? "time.year" : "time.years", { count: numberFormat.format(years), n: years });
+    }
+    const months = Math.min(11, Math.round(days / 30));
+    return t("time.months", { count: numberFormat.format(months), n: months });
+  }
+
+  // Exact day for the tooltip on relative dates ("3 days ago" -> "Nov 29, 2026").
+  function exactDate(isoDate) {
+    return new Date(isoDate + "T00:00:00Z").toLocaleDateString(locale, { dateStyle: "medium", timeZone: "UTC" });
+  }
+
+  function setAgo(element, isoDate, text) {
+    element.textContent = text;
+    element.dateTime = isoDate;
+    element.title = exactDate(isoDate);
+  }
+
+  // Footer sentence with only the date inside a <time>, like updated_time in scripts/radar.py.
+  // The translated text is split at the {date} placeholder, so no string is parsed as HTML.
+  const DATE_MARK = "\uE000";
+  function setUpdated(element, isoDate, dateText) {
+    const text = t("footer.updated", { date: DATE_MARK });
+    const at = text.indexOf(DATE_MARK);
+    // A missing or broken generated_at would give an invalid datetime attribute, so keep plain text then.
+    if (at < 0 || Number.isNaN(Date.parse(isoDate))) {
+      element.textContent = text.replaceAll(DATE_MARK, dateText);
+      return;
+    }
+    const time = document.createElement("time");
+    time.dateTime = isoDate;
+    time.textContent = dateText;
+    element.replaceChildren(text.slice(0, at), time, text.slice(at + DATE_MARK.length).replaceAll(DATE_MARK, dateText));
+  }
+
+  function pushedAgo(isoDate) {
+    return daysAgo(isoDate).replace(t("time.updatedPrefix"), t("time.pushedPrefix"));
   }
 
   function readFilters() {
@@ -60,6 +157,30 @@
     const qs = params.toString();
     history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
   }
+
+  // On phones the less common filters fold behind a toggle (CSS hides .field-advanced). The label
+  // counts the folded filters that are set, so a shared link never hides an active filter silently.
+  const moreFiltersButton = document.getElementById("more-filters");
+
+  function advancedFilterCount(values) {
+    return ["topic", "rules", "activity", "signal"].filter((key) => values[key]).length +
+      (values.sort && values.sort !== "updated" ? 1 : 0);
+  }
+
+  function updateMoreFilters(values = readFilters()) {
+    if (!moreFiltersButton) return;
+    const open = form.classList.contains("show-advanced");
+    const count = advancedFilterCount(values);
+    moreFiltersButton.setAttribute("aria-expanded", String(open));
+    moreFiltersButton.textContent = open
+      ? t("filters.fewer")
+      : count ? t("filters.moreCount", { count: numberFormat.format(count), n: count }) : t("filters.more");
+  }
+
+  moreFiltersButton?.addEventListener("click", () => {
+    form.classList.toggle("show-advanced");
+    updateMoreFilters();
+  });
 
   function restoreFromUrl() {
     const params = new URLSearchParams(location.search);
@@ -111,66 +232,246 @@
 
   // ---- Filtering -----------------------------------------------------------------------------
 
+  function contributingPath(repo) {
+    return CONTRIBUTING_PATHS.has(repo.contributing) ? repo.contributing : null;
+  }
+
+  // GitHub reports "NOASSERTION" when it can't tell the license; treat that as no license.
+  function licenseName(repo) {
+    return repo.license && repo.license !== "NOASSERTION" ? repo.license : "";
+  }
+
+  function topicTitle(slug) {
+    const translated = t(`topic.${slug}`);
+    return translated.startsWith("topic.") ? (data.topic_titles?.[slug] || slug) : translated;
+  }
+
   function matchesRules(repo, rule) {
     const policy = repo.policy || {};
+    if (rule === "contributing") return contributingPath(repo) !== null;
     if (rule === "no-ai-restriction") return policy.ai !== "restricted";
     if (rule === "no-cla") return !policy.cla;
     if (rule === "simple") return (policy.ai === "none" || !policy.ai) && !policy.cla && !policy.dco;
     return true;
   }
 
-  function applyFilters() {
+  function matchesSignal(issue, repo, signal) {
+    if (signal === "no-comments") return issue.comments === 0;
+    if (signal === "maintainer-replied") return issue.maintainer_replied === true;
+    if (signal === "no-closed-pr") return !issue.closed_pr;
+    if (signal === "merges-fast") return mergesFast(repo);
+    return true;
+  }
+
+  // Lowercase and drop accents, so "cafe" finds "café" and a Turkish "İ" (which lowercases to
+  // "i" plus a combining dot) still matches a plain "i".
+  const fold = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+
+  function applyFilters(scrollToList = false) {
     const values = readFilters();
-    const needle = values.q.toLowerCase();
+    const words = fold(values.q).split(/\s+/).filter(Boolean);
     const repos = data.repositories;
 
-    filtered = data.issues.filter((issue) => {
+    const activityDays = Number(values.activity) || 0;
+    const activityCutoff = activityDays ? Date.now() - activityDays * 86400000 : null;
+
+    // skip names one filter to ignore, so the empty state can count what each removal would bring back.
+    const matches = (issue, skip) => {
       const repo = repos[issue.repo];
-      if (values.language && repo.language !== values.language) return false;
-      if (values.topic && !repo.buckets.includes(values.topic)) return false;
-      if (values.level && issue.level !== values.level) return false;
-      if (values.rules && !matchesRules(repo, values.rules)) return false;
-      if (needle) {
-        const haystack = `${issue.title} ${issue.repo} ${issue.labels.join(" ")} ${repo.description}`.toLowerCase();
-        if (!haystack.includes(needle)) return false;
+      const on = (key) => key !== skip && values[key];
+      if (on("language") && repo.language !== values.language) return false;
+      if (on("topic") && !repo.buckets.includes(values.topic)) return false;
+      if (on("level") && issue.level !== values.level) return false;
+      if (on("activity") && activityCutoff !== null && !(new Date(issue.updated + "T00:00:00Z").getTime() >= activityCutoff)) return false;
+      if (on("rules") && !matchesRules(repo, values.rules)) return false;
+      if (on("signal") && !matchesSignal(issue, repo, values.signal)) return false;
+      if (on("repo") && issue.repo !== values.repo) return false;
+      if (on("q") && words.length) {
+        const haystack = fold(`${issue.title} ${issue.repo} ${issue.labels.join(" ")} ${repo.description} ${licenseName(repo)}`);
+        if (!words.every(word => haystack.includes(word))) return false;
       }
       return true;
-    });
+    };
+    filtered = data.issues.filter((issue) => matches(issue));
 
     const sorters = {
       updated: (a, b) => b.updated.localeCompare(a.updated) || repos[b.repo].stars - repos[a.repo].stars,
       new: (a, b) => b.created.localeCompare(a.created),
       stars: (a, b) => repos[b.repo].stars - repos[a.repo].stars || b.updated.localeCompare(a.updated),
       quiet: (a, b) => a.comments - b.comments || b.updated.localeCompare(a.updated),
+      // open_count can be missing for a repo, so treat it as 0 instead of sorting on NaN.
+      open: (a, b) => (repos[b.repo].open_count ?? 0) - (repos[a.repo].open_count ?? 0) || b.updated.localeCompare(a.updated),
     };
     filtered.sort(sorters[values.sort] || sorters.updated);
+    filtered = demoteStalled(filtered, repos);
 
     writeUrl(values);
     renderQuery(values);
     list.replaceChildren();
     shown = 0;
     renderMore();
+    if (scrollToList && list.getBoundingClientRect().top < 0) {
+      list.scrollIntoView({ block: "start" });
+    }
 
+    const hasFilter = values.language || values.topic || values.level ||
+      values.activity || values.rules || values.signal || values.repo || values.q ||
+      (values.sort && values.sort !== "updated");
+    const resetButton = form.querySelector("button.reset");
+    if (resetButton) {
+      resetButton.disabled = !hasFilter;
+    }
+    updateMoreFilters(values);
+    if (!hasFilter) {
+      document.title = originalTitle;
+    } else {
+      const issueCount = numberFormat.format(filtered.length);
+      const countLabel = `${issueCount} ${t(filtered.length === 1 ? "title.issue" : "title.issues")}`;
+      const scope = values.repo || values.language;
+      document.title = scope
+        ? `${scope} | ${countLabel} | Open Source Radar`
+        : `${countLabel} | Open Source Radar`;
+    }
+
+    shareView.hidden = !hasFilter;
     const projectCount = new Set(filtered.map((issue) => issue.repo)).size;
     summary.innerHTML = filtered.length
-      ? `<strong>${numberFormat.format(filtered.length)}</strong> issues in <strong>${numberFormat.format(projectCount)}</strong> projects match.`
-      : "No issues match these filters.";
+      ? t(projectCount === 1 ? "summary.matchProject" : "summary.match", {
+        n: filtered.length,
+        issues: numberFormat.format(filtered.length),
+        projects: numberFormat.format(projectCount),
+      })
+      : t("results.empty");
     const languageSlug = data.language_slugs?.[values.language];
-    languageFeed.hidden = !languageSlug;
+    const quickstartSlug = data.quickstart_slugs?.[values.language];
+    languageFeed.hidden = !languageSlug && !quickstartSlug;
+    languageFeedLink.hidden = !languageSlug;
     if (languageSlug) {
       languageFeedLink.href = `feeds/${languageSlug}.xml`;
-      languageFeedLink.textContent = `RSS feed for ${values.language} beginner issues`;
+      languageFeedLink.textContent = t("feed.language", { name: values.language });
     }
+    languageQuickstart.hidden = !quickstartSlug;
+    languageQuickstartSeparator.hidden = !languageSlug;
+    if (quickstartSlug) {
+      languageQuickstartLink.href =
+        `https://github.com/TanbirRamim/open-source-radar/blob/main/languages/${quickstartSlug}.md`;
+      languageQuickstartLink.textContent = t("feed.quickstart", { name: values.language });
+    }
+
+    const hasTopicFeed = data.topic_feed_slugs?.includes(values.topic);
+    topicFeed.hidden = !hasTopicFeed;
+
+    if (hasTopicFeed) {
+      topicFeedLink.href = `feeds/topics/${values.topic}.xml`;
+      topicFeedLink.textContent = t("feed.topic", { name: topicTitle(values.topic) });
+    }
+    renderRepoCard(values.repo);
     empty.hidden = filtered.length > 0;
+    renderEmptyHints(values, matches);
+  }
+
+  // When nothing matches, offer to drop one filter at a time, with how many issues that brings back.
+  function renderEmptyHints(values, matches) {
+    emptyHints.replaceChildren();
+    const hints = filtered.length ? [] : FILTER_KEYS.filter((key) => values[key]).map((key) => {
+      const count = data.issues.filter((issue) => matches(issue, key)).length;
+      return { key, count };
+    }).filter((hint) => hint.count > 0).sort((a, b) => b.count - a.count);
+    emptyHintsWrap.hidden = hints.length === 0;
+    for (const { key, count } of hints) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "link-button";
+      button.textContent = t("empty.drop", { name: filterLabel(key, values[key]), count: numberFormat.format(count) });
+      button.addEventListener("click", () => {
+        form.elements[key].value = "";
+        applyFilters();
+      });
+      const item = document.createElement("li");
+      item.append(button);
+      emptyHints.append(item);
+    }
+  }
+
+  function filterLabel(key, value) {
+    const field = form.elements[key];
+    const option = field?.tagName === "SELECT" ? [...field.options].find((o) => o.value === value) : null;
+    // Option labels carry a count ("Rust (257)"); drop it so the hint doesn't show two numbers.
+    const text = option ? option.textContent.replace(/\s*\([\d.,\s\u00a0\u202f]+\)\s*$/, "").trim() : value;
+    return `“${text}”`;
+  }
+
+  function setRepo(name) {
+    form.elements.repo.value = name;
+    applyFilters(true);
+  }
+
+  function renderRepoCard(name) {
+    const repo = name ? data.repositories[name] : null;
+    repoCard.hidden = !repo;
+    repoCard.replaceChildren();
+    if (!repo) return;
+
+    const heading = document.createElement("a");
+    heading.className = "repo-card-name";
+    heading.href = repo.url;
+    heading.target = "_blank";
+    heading.rel = "noopener";
+    heading.textContent = name;
+    repoCard.append(heading);
+
+    if (repo.description) {
+      const desc = document.createElement("p");
+      desc.className = "repo-desc";
+      desc.textContent = repo.description;
+      repoCard.append(desc);
+    }
+
+    const facts = document.createElement("p");
+    facts.className = "issue-meta";
+    const parts = [
+      t("repo.stars", { count: compact.format(repo.stars) }),
+      t("repo.forks", { count: compact.format(repo.forks || 0) }),
+    ];
+    if (licenseName(repo)) parts.push(licenseName(repo));
+    if (repo.pushed) parts.push(pushedAgo(repo.pushed));
+    if (typeof repo.open_count === "number") {
+      parts.push(t(repo.open_count === 1 ? "repo.openOne" : "repo.openMany", {
+        count: numberFormat.format(repo.open_count),
+      }));
+    }
+    for (const text of parts) {
+      const span = document.createElement("span");
+      span.textContent = text;
+      facts.append(span);
+    }
+    const guide = contributingPath(repo);
+    if (guide) {
+      const link = document.createElement("a");
+      link.href = `${repo.url}/blob/HEAD/${guide}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = t("repo.guide");
+      facts.append(link);
+    }
+    repoCard.append(facts);
+
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "link-button";
+    clear.textContent = t("repo.showAll");
+    clear.addEventListener("click", () => setRepo(""));
+    repoCard.append(clear);
   }
 
   // ---- Rendering -----------------------------------------------------------------------------
 
-  function badge(listElement, text, href, className) {
+  function badge(listElement, text, href, className, title) {
     const item = document.createElement("li");
     if (className) item.className = className;
     const inner = document.createElement(href ? "a" : "span");
     inner.textContent = text;
+    if (title) inner.title = title;
     if (href) {
       inner.href = href;
       inner.target = "_blank";
@@ -180,42 +481,135 @@
     listElement.append(item);
   }
 
+  function renderSignals(listElement, issue, repo) {
+    for (const signal of pickSignals(issue, repo)) {
+      const item = document.createElement("li");
+      item.className = signal.tone;
+      item.textContent = t(signal.key, signal.values);
+      listElement.append(item);
+    }
+    if (!listElement.children.length) listElement.remove();
+  }
+
+  // ---- Start here: five best bets for a language and comfort level ---------------------------
+
+  function renderStart() {
+    const values = Object.fromEntries(new FormData(startForm).entries());
+    const picks = bestBets(data.issues, data.repositories, { language: values.language, comfort: values.comfort });
+    startList.replaceChildren();
+    for (const issue of picks) {
+      const repo = data.repositories[issue.repo];
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = issue.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = displayTitle(issue.title);
+      const where = document.createElement("span");
+      where.className = "start-repo";
+      where.textContent = issue.repo;
+      const chips = document.createElement("ul");
+      chips.className = "signals";
+      item.append(link, where, chips);
+      renderSignals(chips, issue, repo);
+      startList.append(item);
+    }
+    startEmpty.hidden = picks.length > 0;
+  }
+
   function renderIssue(issue) {
     const repo = data.repositories[issue.repo];
     const node = template.content.firstElementChild.cloneNode(true);
 
     const title = node.querySelector(".issue-title");
     title.href = issue.url;
-    title.textContent = issue.title;
+    title.textContent = displayTitle(issue.title);
     const num = document.createElement("span");
     num.className = "num";
     num.textContent = ` #${issue.number}`;
     title.append(num);
+    title.title = `${displayTitle(issue.title)} #${issue.number}`;
 
     const repoLink = node.querySelector(".repo");
     repoLink.href = repo.url;
     repoLink.textContent = issue.repo;
-    node.querySelector(".stars").textContent = `${compact.format(repo.stars)} stars`;
+    const onlyRepo = node.querySelector(".only-repo");
+    onlyRepo.textContent = t("issue.onlyProject");
+    // Keep the visible text as the accessible name (WCAG 2.5.3); the repo goes in the tooltip.
+    onlyRepo.title = t("issue.onlyAria", { name: issue.repo });
+    onlyRepo.addEventListener("click", () => setRepo(issue.repo));
+    node.querySelector(".stars").textContent = t("repo.stars", { count: compact.format(repo.stars) });
     node.querySelector(".lang").textContent = repo.language || "";
-    node.querySelector(".updated").textContent = daysAgo(issue.updated);
+    node.querySelector(".license").textContent = licenseName(repo);
+    setAgo(node.querySelector(".updated"), issue.updated, daysAgo(issue.updated));
+    setAgo(node.querySelector(".opened"), issue.created,
+      daysAgo(issue.created).replace(t("time.updatedPrefix"), t("time.openedPrefix")));
     node.querySelector(".repo-desc").textContent = repo.description || "";
+    renderSignals(node.querySelector(".signals"), issue, repo);
 
-    const level = node.querySelector(".level");
+    const labels = node.querySelector(".labels");
+    labels.setAttribute("aria-label", t("issue.labels"));
+    const extra = issue.labels.filter((name) => !LEVEL_LABELS.has(name.toLowerCase()));
+    for (const name of extra.slice(0, MAX_LABELS)) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.title = t("issue.searchLabel", { name });
+      button.addEventListener("click", () => {
+        form.elements.q.value = name;
+        applyFilters(true);
+      });
+      item.append(button);
+      labels.append(item);
+    }
+    if (extra.length > MAX_LABELS) {
+      const item = document.createElement("li");
+      item.className = "labels-more";
+      item.textContent = t("issue.moreLabels", { count: numberFormat.format(extra.length - MAX_LABELS) });
+      labels.append(item);
+    }
+    if (!labels.children.length) labels.remove();
+
+    let level = node.querySelector(".level");
+    if (issue.level === "help-wanted") {
+      // "Help wanted" is jargon for newcomers, so the chip explains itself via the glossary.
+      const link = document.createElement("a");
+      link.className = level.className;
+      link.href = GLOSSARY_URL;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.title = t("glossary.helpWanted");
+      level.replaceWith(link);
+      level = link;
+    }
     level.classList.add(issue.level);
-    level.textContent = issue.level === "beginner" ? "Beginner label" : "Help wanted";
+    level.textContent = t(issue.level === "beginner" ? "issue.beginner" : "issue.helpWanted");
 
     const comments = node.querySelector(".comments");
-    comments.textContent = issue.comments === 1 ? "1 comment" : `${issue.comments} comments`;
+    comments.textContent = issue.comments === 1
+      ? t("issue.oneComment")
+      : t("issue.comments", { count: numberFormat.format(issue.comments), n: issue.comments });
+    if (issue.maintainer_replied === true) {
+      const reply = document.createElement("span");
+      reply.className = "comments";
+      reply.textContent = t("issue.maintainerReplied");
+      reply.title = t("issue.maintainerRepliedTitle");
+      comments.after(reply);
+    }
 
     const badges = node.querySelector(".badges");
+    badges.setAttribute("aria-label", t("issue.rules"));
     const policy = repo.policy || {};
     const fileUrl = (path) => `${repo.url}/blob/HEAD/${path}`;
-    if (policy.ai === "restricted") badge(badges, "AI restricted", fileUrl(policy.ai_file), "ai-restricted");
-    if (policy.ai === "disclose") badge(badges, "Disclose AI use", fileUrl(policy.ai_file));
-    if (policy.ai === "policy") badge(badges, "AI policy", fileUrl(policy.ai_file));
-    if (policy.cla) badge(badges, "CLA");
-    if (policy.dco) badge(badges, "DCO sign-off");
-    if (issue.closed_pr) badge(badges, "Earlier PR closed", issue.url);
+    if (policy.ai === "restricted") badge(badges, t("badge.aiRestricted"), fileUrl(policy.ai_file), "ai-restricted");
+    if (policy.ai === "disclose") badge(badges, t("badge.aiDisclose"), fileUrl(policy.ai_file));
+    if (policy.ai === "policy") badge(badges, t("badge.aiPolicy"), fileUrl(policy.ai_file));
+    if (policy.cla) badge(badges, "CLA", GLOSSARY_URL, null, t("glossary.cla"));
+    if (policy.dco) badge(badges, t("badge.dco"), GLOSSARY_URL, null, t("glossary.dco"));
+    const guide = contributingPath(repo);
+    if (guide) badge(badges, t("badge.guide"), fileUrl(guide));
+    if (issue.closed_pr) badge(badges, t("badge.closedPr"), issue.url);
     if (!badges.children.length) badges.remove();
 
     return node;
@@ -228,7 +622,10 @@
     list.append(fragment);
     shown += next.length;
     more.hidden = shown >= filtered.length;
-    moreButton.textContent = `Show ${Math.min(PAGE_SIZE, filtered.length - shown)} more of ${numberFormat.format(filtered.length - shown)}`;
+    moreButton.textContent = t("more", {
+      shown: numberFormat.format(Math.min(PAGE_SIZE, filtered.length - shown)),
+      remaining: numberFormat.format(filtered.length - shown),
+    });
   }
 
   function populateSelect(select, options) {
@@ -242,13 +639,23 @@
 
   // ---- Boot ----------------------------------------------------------------------------------
 
+  const loadFailed = document.getElementById("load-failed");
+  const loadRetry = document.getElementById("load-retry");
+  loadRetry.addEventListener("click", () => {
+    loadFailed.hidden = true;
+    summary.textContent = t("summary.loading");
+    boot();
+  });
+
   async function boot() {
     try {
       const response = await fetch("data/issues.json", { cache: "no-cache" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       data = await response.json();
     } catch (error) {
-      summary.textContent = "The issue list could not be loaded. Reload the page, or browse the lists on GitHub.";
+      // A flaky connection should not be a dead end: offer a retry and the static lists on GitHub.
+      summary.textContent = t("load.error");
+      loadFailed.hidden = false;
       return;
     }
 
@@ -260,22 +667,34 @@
       if (repo.language) languageCounts.set(repo.language, (languageCounts.get(repo.language) || 0) + 1);
       for (const bucket of repo.buckets) topicCounts.set(bucket, (topicCounts.get(bucket) || 0) + 1);
     }
-    const titles = data.topic_titles || {};
     populateSelect(
       form.elements.language,
       [...languageCounts].sort((a, b) => b[1] - a[1]).map(([name, count]) => [name, `${name} (${count})`]),
     );
     populateSelect(
       form.elements.topic,
-      [...topicCounts].sort((a, b) => b[1] - a[1]).map(([slug, count]) => [slug, `${titles[slug] || slug} (${count})`]),
+      [...topicCounts].sort((a, b) => b[1] - a[1]).map(([slug, count]) => [slug, `${topicTitle(slug)} (${count})`]),
     );
 
+    const startCounts = new Map();
+    for (const issue of data.issues) {
+      const language = repos[issue.repo].language;
+      if (issue.level === "beginner" && language) startCounts.set(language, (startCounts.get(language) || 0) + 1);
+    }
+    populateSelect(
+      startForm.elements.language,
+      [...startCounts].sort((a, b) => b[1] - a[1]).map(([name]) => [name, name]),
+    );
+    startForm.addEventListener("change", renderStart);
+    startForm.addEventListener("submit", (event) => event.preventDefault());
+    renderStart();
+
     const when = new Date(data.generated_at);
-    updated.textContent = `Issues collected from the GitHub API on ${when.toLocaleString("en", {
+    setUpdated(updated, data.generated_at, when.toLocaleString(locale, {
       dateStyle: "medium",
       timeStyle: "short",
       timeZone: "UTC",
-    })} UTC. The list refreshes every 12 hours.`;
+    }));
 
     // Add the stale-data note if generated_at is older than 2 days
     const staleCutoff = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000);
@@ -290,12 +709,30 @@
     let timer = null;
     form.addEventListener("input", (event) => {
       clearTimeout(timer);
-      timer = setTimeout(applyFilters, event.target.name === "q" ? 180 : 0);
+      timer = setTimeout(
+        () => applyFilters(event.target.tagName === "SELECT"),
+        event.target.name === "q" ? 180 : 0,
+      );
     });
     form.addEventListener("submit", (event) => event.preventDefault());
-    form.addEventListener("reset", () => setTimeout(applyFilters, 0));
+    form.addEventListener("reset", () => setTimeout(() => {
+      form.elements.repo.value = ""; // hidden inputs keep their value on reset
+      applyFilters();
+    }, 0));
+
+    const shortcuts = document.getElementById("shortcuts");
+    document.getElementById("shortcuts-open").addEventListener("click", () => shortcuts.showModal());
 
     document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "?" &&
+        !shortcuts.open &&
+        !["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)
+      ) {
+        event.preventDefault();
+        shortcuts.showModal();
+      }
+
       if (
         event.key === "/" &&
         !["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)
@@ -303,10 +740,22 @@
         event.preventDefault();
         form.elements.q.focus();
       }
+
+      if (event.key === "Escape" && document.activeElement === form.elements.q) {
+        event.preventDefault();
+
+        if (form.elements.q.value) {
+          form.elements.q.value = "";
+          applyFilters();
+        } else {
+          form.elements.q.blur();
+        }
+      }
     });
 
     document.getElementById("empty-reset").addEventListener("click", () => {
       form.reset();
+      form.elements.repo.value = "";
       applyFilters();
     });
     moreButton.addEventListener("click", () => {
@@ -315,7 +764,42 @@
       const link = list.children[firstNew]?.querySelector(".issue-title");
       if (link) link.focus();
     });
+
+    let copyTimer = null;
+
+    queryCopy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(queryText.textContent);
+      } catch (error) {
+        return; // clipboard unavailable (e.g. file:// in some browsers): leave the button as is
+      }
+      // The button shows "Copied" for sighted users; only the live region speaks, so it's announced once.
+      queryCopy.textContent = t("query.copied");
+      queryCopyStatus.textContent = t("query.copied");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        queryCopy.textContent = t("query.copy");
+        queryCopyStatus.textContent = "";
+      }, 1500);
+    });
   }
+
+  // Filters already live in the URL; this just makes "send this view to a friend" one click.
+  let shareTimer = null;
+  shareLink.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+    } catch (error) {
+      return;
+    }
+    shareLink.textContent = t("share.copied");
+    shareStatus.textContent = t("share.copied");
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(() => {
+      shareLink.textContent = t("share.copy");
+      shareStatus.textContent = "";
+    }, 1500);
+  });
 
   boot();
 })();

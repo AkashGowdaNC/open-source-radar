@@ -25,7 +25,16 @@ It is refreshed twice a day. The same data, without the website extras, is commi
       "pushed": "2026-09-12",                    // last push date
       "topics": ["cli", "terminal"],             // GitHub topics
       "buckets": ["devtools"],                   // Open Source Radar topic slugs (see scripts/config.toml)
+      "contributing": "CONTRIBUTING.md",          // detected contributing guide path, or null
       "open_count": 4,                           // listed issues in this project
+      "external_prs": {
+        "capped": false,                        // true if the search returned its 100-PR limit
+        "created_in_window": 12,                  // non-team human PRs created in the configured window
+        "merged_in_window": 3,                   // those PRs currently merged
+        "open_in_window": 4,                     // those PRs still open
+        "merge_rate": 0.25,                      // merged_in_window / created_in_window
+        "median_time_to_merge_hours": 36.5
+      },
       "policy": {
         "ai": "none",                            // none | policy | disclose | restricted (detected, may be wrong)
         "ai_file": null,                         // file the AI rule was found in
@@ -45,11 +54,39 @@ It is refreshed twice a day. The same data, without the website extras, is commi
       "created": "2026-08-01",
       "updated": "2026-09-10",
       "comments": 2,
+      "maintainer_replied": true,                 // latest fetched comment is from an owner, member or collaborator
       "closed_pr": false                         // a pull request for it was closed without merging
     }
   ]
 }
 ```
+
+`issues[].maintainer_replied` is `true` when a fetched comment has GitHub's
+`authorAssociation` of `OWNER`, `MEMBER` or `COLLABORATOR`; otherwise it is `false`.
+The query currently fetches only the latest comment on each issue (`comments(last: 1)`),
+so a maintainer reply followed by someone else's comment can be missed. A `false`
+value does not mean a maintainer has never replied, and a `true` value does not
+guarantee a future response. Older datasets can omit the field. The site shows a
+**Maintainer replied** hint only when the value is `true`.
+
+`repositories[repo].contributing` is the first detected, nonempty contributing
+guide in the configured lookup order: `CONTRIBUTING.md`,
+`.github/CONTRIBUTING.md`, `docs/CONTRIBUTING.md`, then `CONTRIBUTING.rst`.
+It is `null` if no guide was detected; older datasets can omit the field.
+The site links to the detected path on GitHub and offers a **Has a contributing
+guide** filter. The policy-file cache may be stale, and detecting a guide does
+not guarantee that its advice is current or helpful.
+
+`repositories[repo].external_prs` is a recent non-maintainer contribution signal. The pipeline
+runs one GitHub PR search per displayed repository for PRs created in the configured window,
+ordered by recent updates. It includes GitHub users who are not an `OWNER`, `MEMBER`, or
+`COLLABORATOR`, and excludes bots. `merged_in_window` counts PRs created in the window that have
+since merged; it does not include PRs created earlier and merged during this window. `merge_rate` is the share of those PRs
+that are currently merged. `median_time_to_merge_hours` is the median time between
+opening and merging them. Results are bounded to the first 100 search results per repository, so
+counts and rates are recent-sample signals rather than full-window totals when `capped` is true.
+The flag is set when the search returns 100 PRs, before filtering out team members and bots.
+`external_prs` is `null` when the search for that repository failed in the last run.
 
 ## Example: five newest beginner issues in Go
 
@@ -60,3 +97,39 @@ curl -s https://tanbirramim.github.io/open-source-radar/data/issues.json \
 ```
 
 A snapshot of this data is also published as a dataset on Hugging Face: [TanbirRamim/open-source-radar](https://huggingface.co/datasets/TanbirRamim/open-source-radar), with an `issues` table and a `repositories` table.
+
+## Feeds
+
+Every language and topic has an RSS feed of beginner issues, so you can follow new ones in any feed reader.
+
+- Feed index: https://tanbirramim.github.io/open-source-radar/feeds/
+- One language: `https://tanbirramim.github.io/open-source-radar/feeds/<slug>.xml`, for example [python.xml](https://tanbirramim.github.io/open-source-radar/feeds/python.xml). The slugs are in `language_slugs` in `issues.json` (`cpp`, `csharp`, `go`, ...).
+- One topic: `https://tanbirramim.github.io/open-source-radar/feeds/topics/<slug>.xml`, for example [ai-ml.xml](https://tanbirramim.github.io/open-source-radar/feeds/topics/ai-ml.xml). The slugs are in `topic_feed_slugs`.
+
+## Python example
+
+Standard library only. It downloads `issues.json`, looks up each issue's repository language and prints the five newest beginner issues for one language.
+
+```python
+import json
+import urllib.request
+
+DATA_URL = "https://tanbirramim.github.io/open-source-radar/data/issues.json"
+LANGUAGE = "Python"
+
+with urllib.request.urlopen(DATA_URL, timeout=30) as response:
+    data = json.load(response)
+
+repos = data["repositories"]
+matches = [
+    issue
+    for issue in data["issues"]
+    if issue["level"] == "beginner" and repos.get(issue["repo"], {}).get("language") == LANGUAGE
+]
+matches.sort(key=lambda issue: issue["created"], reverse=True)
+
+print(f"{len(matches)} beginner {LANGUAGE} issues")
+for issue in matches[:5]:
+    print(f"{issue['repo']}#{issue['number']}: {issue['title']}")
+    print(f"  {issue['url']}")
+```

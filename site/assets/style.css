@@ -1,5 +1,53 @@
 /* Open Source Radar */
 
+/* Metric-matched fallbacks: the web fonts load without blocking render, and these
+   stand in until they arrive with nearly the same glyph widths and line heights,
+   so the swap doesn't move the layout. Numbers come from each font's hmtx/hhea. */
+@font-face {
+  font-family: "Radar Display Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  font-weight: 100 599;
+  size-adjust: 106.1%;
+  ascent-override: 87.65%;
+  descent-override: 25.45%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Radar Display Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 600 900;
+  size-adjust: 92.94%;
+  ascent-override: 100.06%;
+  descent-override: 29.05%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Radar Body Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  font-weight: 100 599;
+  size-adjust: 99.15%;
+  ascent-override: 95.81%;
+  descent-override: 29.25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Radar Body Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 600 900;
+  size-adjust: 100.04%;
+  ascent-override: 94.96%;
+  descent-override: 28.99%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Radar Code Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 :root {
   --paper: #EAF0F5;
   --surface: #F7FAFC;
@@ -10,13 +58,14 @@
   --teal-strong: #0A5F57;
   --amber: #C2710C;
   --amber-wash: #FBE9D1;
+  --amber-ink: #8F5205;
   --warn: #9F2F1F;
   --warn-wash: #F6DDD8;
   --focus: #1D6FD8;
 
-  --font-display: "Bricolage Grotesque", "Avenir Next Condensed", "Arial Narrow", sans-serif;
-  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --font-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Bricolage Grotesque", "Radar Display Fallback", sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Radar Body Fallback", sans-serif;
+  --font-code: "JetBrains Mono", "Radar Code Fallback", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --step--1: 0.875rem;
   --step-0: 1rem;
@@ -38,6 +87,7 @@
     --teal-strong: #8CE6DA;
     --amber: #F0A94B;
     --amber-wash: #3A2A14;
+    --amber-ink: #F0A94B;
     --warn: #F29A89;
     --warn-wash: #3B1F1A;
     --focus: #7FB3FF;
@@ -55,6 +105,7 @@
   --teal-strong: #8CE6DA;
   --amber: #F0A94B;
   --amber-wash: #3A2A14;
+  --amber-ink: #F0A94B;
   --warn: #F29A89;
   --warn-wash: #3B1F1A;
   --focus: #7FB3FF;
@@ -138,6 +189,34 @@ a:hover { text-decoration-thickness: 2px; }
 .site-nav a { color: var(--ink-soft); text-decoration: none; }
 .site-nav a:hover { color: var(--ink); text-decoration: underline; }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.locale-picker select {
+  min-height: 2.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.locale-picker select:hover,
+.locale-picker select:focus-visible {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
 .theme-toggle {
   display: inline-grid;
   place-items: center;
@@ -151,10 +230,21 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .theme-toggle svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
 .theme-toggle:hover { color: var(--ink); border-color: var(--ink-soft); }
+/* Sun in light mode, moon in dark mode. Pure CSS, so the icon is right before any JS runs
+   and follows the OS setting when no theme was picked. */
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
+}
 
 /* Hero */
 
 .hero { padding-block: clamp(2rem, 6vw, 4.5rem) 1.75rem; }
+.crumbs { padding-top: 1.25rem; font-size: 0.9rem; color: var(--ink-soft); }
+.crumbs + .hero { padding-top: clamp(1rem, 4vw, 3rem); }
 
 .hero h1 {
   font-family: var(--font-display);
@@ -186,6 +276,22 @@ a:hover { text-decoration-thickness: 2px; }
   overflow: hidden;
   max-width: 100%;
 }
+
+.query button {
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0.4rem 0.6rem;
+  padding: 0.4rem 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+.query button:hover { background: var(--ink); color: var(--paper); }
 
 .query code {
   flex: 1 1 26rem;
@@ -225,7 +331,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .summary strong { color: var(--ink); }
 
-.language-feed {
+.language-feed,
+.topic-feed {
   margin: 0.3rem 0 0;
   font-size: var(--step--1);
   font-weight: 700;
@@ -281,15 +388,40 @@ a:hover { text-decoration-thickness: 2px; }
   text-underline-offset: 0.18em;
 }
 
+.reset:disabled {
+  opacity: 0.45;
+  cursor: default;
+  text-decoration: none;
+}
+
 @media (max-width: 72rem) {
   .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .field-search { grid-column: 1 / -1; }
   .reset { justify-self: start; }
 }
 
+/* Desktop shows every filter; the toggle only exists on phones. */
+.more-filters { display: none; }
+
 @media (max-width: 40rem) {
   .filters-shell { position: static; }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters:not(.show-advanced) .field-advanced { display: none; }
+  .more-filters {
+    display: block;
+    justify-self: start;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--teal-strong);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .more-filters:hover { border-color: var(--ink-soft); }
 }
 
 /* Issue list: dense rows, not cards */
@@ -317,6 +449,13 @@ a:hover { text-decoration-thickness: 2px; }
   text-decoration: none;
   font-variation-settings: "opsz" 24;
   overflow-wrap: anywhere;
+  /* Some titles are 180-250 chars (pasted error paths); cap them at three
+     lines so one issue can't eat the screen. Full text is in the tooltip. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 .issue-title:hover { text-decoration: underline; color: var(--teal-strong); }
 .issue-title .num { color: var(--ink-soft); font-weight: 500; }
@@ -329,6 +468,7 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: var(--step--1);
   color: var(--ink-soft);
 }
+.issue-meta span:empty { display: none; }
 .issue-meta .repo { font-weight: 700; color: var(--teal-strong); }
 
 .repo-desc {
@@ -342,6 +482,31 @@ a:hover { text-decoration-thickness: 2px; }
   overflow: hidden;
 }
 .repo-desc:empty { display: none; }
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  font-size: 0.78rem;
+}
+.labels button {
+  padding: 0.05rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rule);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.labels button:hover { background: var(--ink-soft); color: var(--surface); }
+.labels-more { color: var(--ink-soft); padding: 0.05rem 0; }
 
 .issue-side {
   display: flex;
@@ -358,8 +523,10 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: 700;
   white-space: nowrap;
 }
-.level.beginner { background: var(--amber-wash); color: var(--amber); }
+.level.beginner { background: var(--amber-wash); color: var(--amber-ink); }
 .level.help-wanted { border: 1px solid var(--rule); color: var(--ink-soft); }
+a.level { text-decoration: none; }
+a.level:hover { border-color: var(--ink-soft); color: var(--ink); }
 
 .comments { color: var(--ink-soft); }
 
@@ -387,7 +554,11 @@ a:hover { text-decoration-thickness: 2px; }
 .badges li.ai-restricted a { background: var(--warn-wash); border-color: transparent; color: var(--warn); }
 
 @media (max-width: 40rem) {
-  .issue { grid-template-columns: minmax(0, 1fr); }
+  /* Phones: the desktop title size turns long titles into 4-5 line walls,
+     and the wide meta gaps push stars/language/dates onto three rows. */
+  .issue { grid-template-columns: minmax(0, 1fr); padding-block: 0.85rem; }
+  .issue-title { font-size: 1.08rem; line-height: 1.3; }
+  .issue-meta { gap: 0.1rem 0.7rem; }
   .issue-side { flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; }
   .badges { justify-content: flex-start; }
 }
@@ -419,17 +590,18 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Before you pick */
 
-.before {
-  padding-block: 2.5rem 3rem;
-  border-top: 2px solid var(--ink);
+.start-before { margin: 0 0 0.6rem; }
+.start-before summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 1.5rem;
 }
-.before h2 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--step-2);
-  letter-spacing: -0.02em;
-  margin: 0 0 1.25rem;
-}
+.start-before[open] summary { margin-bottom: 0.75rem; }
+.start-before .steps { margin-bottom: 0.75rem; }
+
+/* The tight tracking suits the Latin display font, but squeezes Chinese, Japanese, Korean,
+   Hindi, Bengali and Thai glyphs together, so those locales get normal spacing. */
+:is(:lang(zh), :lang(ja), :lang(ko), :lang(hi), :lang(bn), :lang(th)) :is(.hero h1) { letter-spacing: normal; }
 .steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
@@ -459,4 +631,199 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 40rem) {
   .query a { flex: 1 1 100%; justify-content: center; }
+}
+
+/* Per-project view */
+
+.only-repo { font-size: var(--step--1); font-weight: 500; }
+.repo-card {
+  margin: 1rem 0 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.repo-card-name { font-weight: 700; color: var(--teal-strong); font-size: var(--step-1); overflow-wrap: anywhere; }
+.repo-card .issue-meta { margin-top: 0.5rem; }
+.repo-card .link-button { margin-top: 0.6rem; }
+
+.repo-stars { margin-left: 0.4em; padding: 0 0.45em; border: 1px solid currentColor; border-radius: 999px; font-size: 0.85em; }
+
+.site-nav a.star-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+.site-nav a.star-cta:hover { border-color: var(--amber); text-decoration: none; }
+.star-icon { width: 1em; height: 1em; fill: var(--amber); }
+.star-cta .repo-stars { margin-left: 0.15em; border: 0; padding: 0; font-weight: 400; color: var(--ink-soft); }
+/* The count arrives from the API after first paint; keep its room so the header doesn't reflow. */
+.star-cta .repo-stars { display: inline-block; min-width: 2.4ch; }
+
+.season-banner {
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border-left: 3px solid var(--amber);
+  background: var(--amber-wash);
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+h2 > a.anchor { margin-left: .3em; color: inherit; opacity: 0; text-decoration: none; font-weight: 400; }
+h2:hover > a.anchor, h2 > a.anchor:focus { opacity: .5; }
+
+/* Start here: five best bets. Rows have a fixed height and the list reserves room for five, so
+   filling it after data loads doesn't move anything below (CLS stays 0). */
+
+.start {
+  margin-block: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  max-width: 60rem;
+}
+.start h2 { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: var(--step-1); }
+.start-lede { margin: 0 0 0.9rem; color: var(--ink-soft); max-width: 62ch; }
+.start-form { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1.5rem; }
+.start-form .field { min-width: 12rem; }
+.start-comfort { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+.start-comfort legend { padding: 0; margin-bottom: 0.3rem; font-weight: 700; font-size: var(--step--1); }
+.start-comfort label { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 1.5rem; cursor: pointer; }
+
+.start-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.start-picks { height: 19.5rem; margin: 0.9rem 0 0.5rem; overflow: hidden; }
+.start-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  height: 3.9rem;
+  padding-block: 0.45rem;
+  border-top: 1px solid var(--rule);
+  overflow: hidden;
+}
+.start-list a {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.start-repo { color: var(--ink-soft); font-size: var(--step--1); white-space: nowrap; }
+.start-list .signals { grid-column: 1 / -1; flex-wrap: nowrap; overflow: hidden; }
+.start-empty { margin: 0.5rem 0 0; color: var(--ink-soft); }
+
+.signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.75rem;
+  list-style: none;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  font-size: 0.82rem;
+}
+.signals li { white-space: nowrap; line-height: 1.4; }
+.signals li.good { color: var(--teal-strong); }
+.signals li.good::before { content: "+ "; }
+.signals li.warn { color: var(--warn); }
+.signals li.warn::before { content: "! "; }
+
+@media (max-width: 40rem) {
+  .start { padding: 0.9rem; }
+  .start-picks { height: 25rem; }
+  .start-list > li { grid-template-columns: minmax(0, 1fr); height: 5rem; }
+}
+
+.first-pr { padding-block: 1rem 4rem; max-width: 46rem; }
+.first-pr-steps li { margin-bottom: 1rem; }
+.first-pr-steps .step-check { width: 1.1rem; height: 1.1rem; margin: 0 0.5rem 0 0; vertical-align: -0.15rem; accent-color: var(--teal); cursor: pointer; }
+.first-pr-steps li { scroll-margin-top: 1rem; }
+.first-pr-steps .step-link { margin-left: 0.4rem; color: var(--ink-soft); text-decoration: none; }
+.first-pr-steps .step-link:hover, .first-pr-steps .step-link:focus-visible { color: var(--teal); text-decoration: underline; }
+.first-pr-steps li:target { outline: 2px solid var(--teal); outline-offset: 0.4rem; border-radius: 0.25rem; }
+.first-pr-steps li.done strong { text-decoration: line-through; color: var(--ink-soft); }
+.first-pr-progress { display: flex; gap: 1rem; align-items: baseline; color: var(--ink-soft); }
+.first-pr-stuck h2 { font-family: var(--font-display); font-size: var(--step-1); }
+
+/* stats tables: scroll sideways on narrow screens instead of widening the page */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll table { border-collapse: collapse; min-width: 100%; }
+.table-scroll th, .table-scroll td { padding: 6px 10px; text-align: left; white-space: nowrap; }
+
+.share-view { margin: -0.25rem 0 0.75rem; font-size: 0.9rem; }
+
+.shortcuts { max-width: 26rem; border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem 1.5rem; background: var(--surface); color: var(--ink); }
+.shortcuts::backdrop { background: rgb(0 0 0 / 0.4); }
+.shortcuts h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+.shortcuts dl { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; margin: 0 0 1rem; }
+.shortcuts dd { margin: 0; }
+.shortcuts kbd { font-family: "JetBrains Mono", monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 0.4em; }
+.empty-hints p { font-size: inherit; color: var(--ink-soft); }
+.empty-hints ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+
+/* Static /beginner/<slug>/ pages: issues opened in the last 7 days. */
+.new-tag {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0 0.4rem;
+  border-radius: 5px;
+  background: var(--teal-strong);
+  color: var(--paper, #fff);
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: 0.1em;
+}
+
+/* `code` spans in issue titles on the static beginner pages. */
+main li code {
+  font-family: var(--font-code);
+  font-size: 0.88em;
+  padding: 0 0.25em;
+  border-radius: 4px;
+  background: var(--amber-wash);
+}
+
+.start-how {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.noscript-note {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+/* Print: always light ink on white (a dark theme would print pale text), and drop the
+   controls so a printed issue list or first-PR checklist is just the content. */
+@media print {
+  :root:not([data-theme="x"]),
+  :root[data-theme="dark"] {
+    --paper: #FFFFFF;
+    --surface: #FFFFFF;
+    --ink: #000000;
+    --ink-soft: #333333;
+    --rule: #999999;
+    --teal: #0A5F57;
+    --teal-strong: #0A5F57;
+    --amber-wash: #FFFFFF;
+    --amber-ink: #000000;
+    --warn-wash: #FFFFFF;
+    color-scheme: light;
+  }
+  .skip, .site-nav, .filters-shell, .query, .share-view, .more, .start-form,
+  .only-repo, .theme-toggle, .locale-picker, .first-pr-progress, .footer-links,
+  dialog { display: none !important; }
+  .issue { break-inside: avoid; }
+  .issue-title { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+  .issue-title::after { content: " (" attr(href) ")"; font-size: var(--step--1); color: var(--ink-soft); word-break: break-all; }
 }

@@ -1,0 +1,43 @@
+// Shared matcher for the self-serve /claim and /unclaim commands.
+//
+// The command can sit anywhere in the comment ("hi, can I work on this? /claim"),
+// as long as it's a whole word, but not inside a quote, inline `code`, or a
+// fenced code block (``` or ~~~, the two fence styles GitHub renders). Kept
+// in one place so the claims workflow and its test always exercise the same code.
+export const findCommand = (text) => {
+  let inCodeFence = false;
+
+  for (const rawLine of text.split("\n")) {
+    const line = rawLine.trim();
+
+    // Detect opening and closing code fences
+    if (line.startsWith("```") || line.startsWith("~~~")) {
+      inCodeFence = !inCodeFence;
+      continue;
+    }
+
+    // Ignore commands inside code blocks
+    if (inCodeFence) continue;
+
+    // Quoted replies repeat someone else's words, so they never count.
+    if (line.startsWith(">")) continue;
+
+    // Whole word only, so "/claimed", "/claims" or a path like "docs/claim"
+    // in passing doesn't assign anyone. Inline `code` is dropped first.
+    const match = line.replace(/`[^`]*`/g, "").match(/(?:^|[^\w/-])(\/(?:un)?claim)(?![\w/-])/);
+    if (match) return match[1];
+  }
+
+  return undefined;
+};
+
+export const isStale = (times, now, days) => Math.max(0, ...times) <= now - days * 86400e3;
+
+// Timestamps that count as a claimer still working on the issue: their own
+// comments, and the moments they (not someone else, like the owner) were assigned.
+export const claimActivity = (comments, events, claimers) => [
+  ...comments.filter((c) => claimers.includes(c.user?.login)).map((c) => Date.parse(c.created_at)),
+  ...events
+    .filter((e) => e.event === "assigned" && claimers.includes(e.assignee?.login))
+    .map((e) => Date.parse(e.created_at)),
+];

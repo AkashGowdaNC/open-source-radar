@@ -4,7 +4,23 @@ A practical path from "I want to contribute" to "my pull request got merged", wr
 
 Read it in order the first time. Each chapter ends with a short checklist you can come back to.
 
-Translations: [हिंदी (Hindi)](hi/README.md), [Español (Spanish)](es/README.md), chapters 4 to 6.
+## Translations
+
+Translations, and how much of each is done (the rest falls back to English):
+
+<!-- translation-progress:start -->
+| Language | Translated | Still in English |
+| --- | --- | --- |
+| [বাংলা (Bengali)](bn/README.md) | 12 of 12 pages (100%) | nothing |
+| [Español (Spanish)](es/README.md) | 12 of 12 pages (100%) | nothing |
+| [Português (Portuguese)](pt-BR/README.md) | 12 of 12 pages (100%) | nothing |
+| [हिंदी (Hindi)](hi/README.md) | 11 of 12 pages (92%) | 2 |
+| [Italiano (Italian)](it/README.md) | 8 of 12 pages (67%) | 9, 10, glossary, FAQ |
+| [العربية (Arabic)](ar/README.md) | 5 of 12 pages (42%) | 6, 7, 8, 9, 10, glossary, FAQ |
+| [Polski (Polish)](pl/README.md) | 4 of 12 pages (33%) | 5, 6, 7, 8, 9, 10, glossary, FAQ |
+| [Tiếng Việt (Vietnamese)](vi/README.md) | 4 of 12 pages (33%) | 5, 6, 7, 8, 9, 10, glossary, FAQ |
+| [Srpski (Serbian)](sr/README.md) | 1 of 12 pages (8%) | 2, 3, 4, 5, 6, 7, 8, 9, 10, glossary, FAQ |
+<!-- translation-progress:end -->
 
 | # | Chapter | You will learn |
 | --- | --- | --- |
@@ -17,9 +33,11 @@ Translations: [हिंदी (Hindi)](hi/README.md), [Español (Spanish)](es/R
 | 7 | [Talking to maintainers](07-communication.md) | Claiming an issue, asking good questions, writing PR descriptions people want to review |
 | 8 | [Reviews, feedback and rejection](08-reviews.md) | Handling change requests, CI failures, silence, and "no" |
 | 9 | [Keep going](09-keep-going.md) | From one PR to a track record: becoming a regular, a reviewer, a maintainer |
+| 10 | [Reading a codebase](10-reading-a-codebase.md) | How to navigate unfamiliar code, find entry points, and trace logic |
 
 Also useful:
 
+- [Newcomer FAQ](faq.md): how to claim an issue, what to do when nobody replies, CLA and DCO fixes, merge conflicts.
 - [Glossary](glossary.md): fork, upstream, rebase, squash, CI, DCO and the rest, in one line each.
 - [Language quickstarts](../languages/README.md): how projects in each language are usually built and tested.
 - [Issue index](../issues/README.md): open, unclaimed issues sorted by language and topic, refreshed automatically.
