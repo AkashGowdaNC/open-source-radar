@@ -277,6 +277,12 @@
       timeZone: "UTC",
     })} UTC. The list refreshes every 12 hours.`;
 
+    // Add the stale-data note if generated_at is older than 2 days
+    const staleCutoff = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000);
+    if (when < staleCutoff) {
+      updated.textContent +=" This data may be out of date.";
+    }
+
     restoreFromUrl();
     previousQueryTerms = new Set();
     applyFilters();
